@@ -1,0 +1,114 @@
+{
+  "amounts": "Dollars of par, unscaled. Yields and allocations in percent, e.g. 68.45 for a fraction of 0.6845.",
+  "basis": "Auction dates. Fixed-rate nominal notes and bonds. Exclude two live small-value contingency operations.",
+  "counts": {
+    "contingency": 2,
+    "floating_rate": 146,
+    "inflation_linked": 190,
+    "input": 5439,
+    "kept": 1220,
+    "other": 3881
+  },
+  "downloads": {
+    "2010": {
+      "count": 301,
+      "sha256": "a9acf6c7978c5e324599a892e61b197e9ac82a082d33aed23e52e3e4eeda6de8",
+      "url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/od/auctions_query?filter=auction_date:gte:2010-01-01,auction_date:lte:2010-12-31&fields=cusip,security_type,security_term,auction_date,original_security_term,auction_format,allocation_pctage,allocation_pctage_decimals,avg_med_yield,high_yield,low_yield,max_comp_award,min_bid_amt,min_to_issue,multiples_to_bid,multiples_to_issue,offering_amt,comp_accepted,comp_tendered,fima_included,fima_noncomp_accepted,noncomp_accepted,soma_included,soma_accepted,total_accepted,total_tendered,inflation_index_security,floating_rate,reopening,primary_dealer_accepted,primary_dealer_tendered,direct_bidder_accepted,direct_bidder_tendered,indirect_bidder_accepted,indirect_bidder_tendered,pdf_filenm_comp_results&sort=auction_date,cusip&page[size]=1000"
+    },
+    "2011": {
+      "count": 269,
+      "sha256": "d4b930f887b110175cc78f145f26c663cc553974ce690ce9efce5b45942781d3",
+      "url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/od/auctions_query?filter=auction_date:gte:2011-01-01,auction_date:lte:2011-12-31&fields=cusip,security_type,security_term,auction_date,original_security_term,auction_format,allocation_pctage,allocation_pctage_decimals,avg_med_yield,high_yield,low_yield,max_comp_award,min_bid_amt,min_to_issue,multiples_to_bid,multiples_to_issue,offering_amt,comp_accepted,comp_tendered,fima_included,fima_noncomp_accepted,noncomp_accepted,soma_included,soma_accepted,total_accepted,total_tendered,inflation_index_security,floating_rate,reopening,primary_dealer_accepted,primary_dealer_tendered,direct_bidder_accepted,direct_bidder_tendered,indirect_bidder_accepted,indirect_bidder_tendered,pdf_filenm_comp_results&sort=auction_date,cusip&page[size]=1000"
+    },
+    "2012": {
+      "count": 264,
+      "sha256": "291d8d545759d8b9416d6ba0cb1ba18462665ea4c02dab3046b619d5c4dfbdfa",
+      "url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/od/auctions_query?filter=auction_date:gte:2012-01-01,auction_date:lte:2012-12-31&fields=cusip,security_type,security_term,auction_date,original_security_term,auction_format,allocation_pctage,allocation_pctage_decimals,avg_med_yield,high_yield,low_yield,max_comp_award,min_bid_amt,min_to_issue,multiples_to_bid,multiples_to_issue,offering_amt,comp_accepted,comp_tendered,fima_included,fima_noncomp_accepted,noncomp_accepted,soma_included,soma_accepted,total_accepted,total_tendered,inflation_index_security,floating_rate,reopening,primary_dealer_accepted,primary_dealer_tendered,direct_bidder_accepted,direct_bidder_tendered,indirect_bidder_accepted,indirect_bidder_tendered,pdf_filenm_comp_results&sort=auction_date,cusip&page[size]=1000"
+    },
+    "2013": {
+      "count": 267,
+      "sha256": "b701c5a07a7af4670902453a2d204a54a6c9d7ce4511d77a71738def9bb573f6",
+      "url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/od/auctions_query?filter=auction_date:gte:2013-01-01,auction_date:lte:2013-12-31&fields=cusip,security_type,security_term,auction_date,original_security_term,auction_format,allocation_pctage,allocation_pctage_decimals,avg_med_yield,high_yield,low_yield,max_comp_award,min_bid_amt,min_to_issue,multiples_to_bid,multiples_to_issue,offering_amt,comp_accepted,comp_tendered,fima_included,fima_noncomp_accepted,noncomp_accepted,soma_included,soma_accepted,total_accepted,total_tendered,inflation_index_security,floating_rate,reopening,primary_dealer_accepted,primary_dealer_tendered,direct_bidder_accepted,direct_bidder_tendered,indirect_bidder_accepted,indirect_bidder_tendered,pdf_filenm_comp_results&sort=auction_date,cusip&page[size]=1000"
+    },
+    "2014": {
+      "count": 270,
+      "sha256": "a8bda781a9c331d84e66e580e5c04d1bc30c69b93b2234c63cc720f200a42376",
+      "url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/od/auctions_query?filter=auction_date:gte:2014-01-01,auction_date:lte:2014-12-31&fields=cusip,security_type,security_term,auction_date,original_security_term,auction_format,allocation_pctage,allocation_pctage_decimals,avg_med_yield,high_yield,low_yield,max_comp_award,min_bid_amt,min_to_issue,multiples_to_bid,multiples_to_issue,offering_amt,comp_accepted,comp_tendered,fima_included,fima_noncomp_accepted,noncomp_accepted,soma_included,soma_accepted,total_accepted,total_tendered,inflation_index_security,floating_rate,reopening,primary_dealer_accepted,primary_dealer_tendered,direct_bidder_accepted,direct_bidder_tendered,indirect_bidder_accepted,indirect_bidder_tendered,pdf_filenm_comp_results&sort=auction_date,cusip&page[size]=1000"
+    },
+    "2015": {
+      "count": 272,
+      "sha256": "ed05324bea3b5022e534da5815560a7a1b69221ae497bbb98dc47d79589fa4c8",
+      "url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/od/auctions_query?filter=auction_date:gte:2015-01-01,auction_date:lte:2015-12-31&fields=cusip,security_type,security_term,auction_date,original_security_term,auction_format,allocation_pctage,allocation_pctage_decimals,avg_med_yield,high_yield,low_yield,max_comp_award,min_bid_amt,min_to_issue,multiples_to_bid,multiples_to_issue,offering_amt,comp_accepted,comp_tendered,fima_included,fima_noncomp_accepted,noncomp_accepted,soma_included,soma_accepted,total_accepted,total_tendered,inflation_index_security,floating_rate,reopening,primary_dealer_accepted,primary_dealer_tendered,direct_bidder_accepted,direct_bidder_tendered,indirect_bidder_accepted,indirect_bidder_tendered,pdf_filenm_comp_results&sort=auction_date,cusip&page[size]=1000"
+    },
+    "2016": {
+      "count": 266,
+      "sha256": "fabdce96b8e4b178d9ab46599455fbd0b31dd7fbb2767df60183558df8cab271",
+      "url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/od/auctions_query?filter=auction_date:gte:2016-01-01,auction_date:lte:2016-12-31&fields=cusip,security_type,security_term,auction_date,original_security_term,auction_format,allocation_pctage,allocation_pctage_decimals,avg_med_yield,high_yield,low_yield,max_comp_award,min_bid_amt,min_to_issue,multiples_to_bid,multiples_to_issue,offering_amt,comp_accepted,comp_tendered,fima_included,fima_noncomp_accepted,noncomp_accepted,soma_included,soma_accepted,total_accepted,total_tendered,inflation_index_security,floating_rate,reopening,primary_dealer_accepted,primary_dealer_tendered,direct_bidder_accepted,direct_bidder_tendered,indirect_bidder_accepted,indirect_bidder_tendered,pdf_filenm_comp_results&sort=auction_date,cusip&page[size]=1000"
+    },
+    "2017": {
+      "count": 277,
+      "sha256": "dc3abdbc5b84b36fc396720f9a3b4a3b90bca12a8205f6b5531834d72573e2a7",
+      "url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/od/auctions_query?filter=auction_date:gte:2017-01-01,auction_date:lte:2017-12-31&fields=cusip,security_type,security_term,auction_date,original_security_term,auction_format,allocation_pctage,allocation_pctage_decimals,avg_med_yield,high_yield,low_yield,max_comp_award,min_bid_amt,min_to_issue,multiples_to_bid,multiples_to_issue,offering_amt,comp_accepted,comp_tendered,fima_included,fima_noncomp_accepted,noncomp_accepted,soma_included,soma_accepted,total_accepted,total_tendered,inflation_index_security,floating_rate,reopening,primary_dealer_accepted,primary_dealer_tendered,direct_bidder_accepted,direct_bidder_tendered,indirect_bidder_accepted,indirect_bidder_tendered,pdf_filenm_comp_results&sort=auction_date,cusip&page[size]=1000"
+    },
+    "2018": {
+      "count": 284,
+      "sha256": "ba27c4f7f759383f1c6ce966cc248e2f32236290f4138d54b8b2839c69de77ef",
+      "url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/od/auctions_query?filter=auction_date:gte:2018-01-01,auction_date:lte:2018-12-31&fields=cusip,security_type,security_term,auction_date,original_security_term,auction_format,allocation_pctage,allocation_pctage_decimals,avg_med_yield,high_yield,low_yield,max_comp_award,min_bid_amt,min_to_issue,multiples_to_bid,multiples_to_issue,offering_amt,comp_accepted,comp_tendered,fima_included,fima_noncomp_accepted,noncomp_accepted,soma_included,soma_accepted,total_accepted,total_tendered,inflation_index_security,floating_rate,reopening,primary_dealer_accepted,primary_dealer_tendered,direct_bidder_accepted,direct_bidder_tendered,indirect_bidder_accepted,indirect_bidder_tendered,pdf_filenm_comp_results&sort=auction_date,cusip&page[size]=1000"
+    },
+    "2019": {
+      "count": 325,
+      "sha256": "7e8fae81b8a29cb35c60e92fe15cc2098c3be1b4ab510fbee7a331070a7faa78",
+      "url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/od/auctions_query?filter=auction_date:gte:2019-01-01,auction_date:lte:2019-12-31&fields=cusip,security_type,security_term,auction_date,original_security_term,auction_format,allocation_pctage,allocation_pctage_decimals,avg_med_yield,high_yield,low_yield,max_comp_award,min_bid_amt,min_to_issue,multiples_to_bid,multiples_to_issue,offering_amt,comp_accepted,comp_tendered,fima_included,fima_noncomp_accepted,noncomp_accepted,soma_included,soma_accepted,total_accepted,total_tendered,inflation_index_security,floating_rate,reopening,primary_dealer_accepted,primary_dealer_tendered,direct_bidder_accepted,direct_bidder_tendered,indirect_bidder_accepted,indirect_bidder_tendered,pdf_filenm_comp_results&sort=auction_date,cusip&page[size]=1000"
+    },
+    "2020": {
+      "count": 503,
+      "sha256": "b5abcb4a2eba31befe1206bfdbd9351839359b8c1d9059a1dd9c049ed6dc1ca2",
+      "url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/od/auctions_query?filter=auction_date:gte:2020-01-01,auction_date:lte:2020-12-31&fields=cusip,security_type,security_term,auction_date,original_security_term,auction_format,allocation_pctage,allocation_pctage_decimals,avg_med_yield,high_yield,low_yield,max_comp_award,min_bid_amt,min_to_issue,multiples_to_bid,multiples_to_issue,offering_amt,comp_accepted,comp_tendered,fima_included,fima_noncomp_accepted,noncomp_accepted,soma_included,soma_accepted,total_accepted,total_tendered,inflation_index_security,floating_rate,reopening,primary_dealer_accepted,primary_dealer_tendered,direct_bidder_accepted,direct_bidder_tendered,indirect_bidder_accepted,indirect_bidder_tendered,pdf_filenm_comp_results&sort=auction_date,cusip&page[size]=1000"
+    },
+    "2021": {
+      "count": 445,
+      "sha256": "3406ba29d32e68a88393126f074bedc14eaf908253f2f54176aaf3efc9f10274",
+      "url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/od/auctions_query?filter=auction_date:gte:2021-01-01,auction_date:lte:2021-12-31&fields=cusip,security_type,security_term,auction_date,original_security_term,auction_format,allocation_pctage,allocation_pctage_decimals,avg_med_yield,high_yield,low_yield,max_comp_award,min_bid_amt,min_to_issue,multiples_to_bid,multiples_to_issue,offering_amt,comp_accepted,comp_tendered,fima_included,fima_noncomp_accepted,noncomp_accepted,soma_included,soma_accepted,total_accepted,total_tendered,inflation_index_security,floating_rate,reopening,primary_dealer_accepted,primary_dealer_tendered,direct_bidder_accepted,direct_bidder_tendered,indirect_bidder_accepted,indirect_bidder_tendered,pdf_filenm_comp_results&sort=auction_date,cusip&page[size]=1000"
+    },
+    "2022": {
+      "count": 384,
+      "sha256": "faf306de05ba9d8b20c485458b35c3a123716f40f044560b08f01ec18b55609d",
+      "url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/od/auctions_query?filter=auction_date:gte:2022-01-01,auction_date:lte:2022-12-31&fields=cusip,security_type,security_term,auction_date,original_security_term,auction_format,allocation_pctage,allocation_pctage_decimals,avg_med_yield,high_yield,low_yield,max_comp_award,min_bid_amt,min_to_issue,multiples_to_bid,multiples_to_issue,offering_amt,comp_accepted,comp_tendered,fima_included,fima_noncomp_accepted,noncomp_accepted,soma_included,soma_accepted,total_accepted,total_tendered,inflation_index_security,floating_rate,reopening,primary_dealer_accepted,primary_dealer_tendered,direct_bidder_accepted,direct_bidder_tendered,indirect_bidder_accepted,indirect_bidder_tendered,pdf_filenm_comp_results&sort=auction_date,cusip&page[size]=1000"
+    },
+    "2023": {
+      "count": 428,
+      "sha256": "8ca5d5dfd630579d433991056b2d67a831706326c7d14453969182e2bc73ba07",
+      "url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/od/auctions_query?filter=auction_date:gte:2023-01-01,auction_date:lte:2023-12-31&fields=cusip,security_type,security_term,auction_date,original_security_term,auction_format,allocation_pctage,allocation_pctage_decimals,avg_med_yield,high_yield,low_yield,max_comp_award,min_bid_amt,min_to_issue,multiples_to_bid,multiples_to_issue,offering_amt,comp_accepted,comp_tendered,fima_included,fima_noncomp_accepted,noncomp_accepted,soma_included,soma_accepted,total_accepted,total_tendered,inflation_index_security,floating_rate,reopening,primary_dealer_accepted,primary_dealer_tendered,direct_bidder_accepted,direct_bidder_tendered,indirect_bidder_accepted,indirect_bidder_tendered,pdf_filenm_comp_results&sort=auction_date,cusip&page[size]=1000"
+    },
+    "2024": {
+      "count": 440,
+      "sha256": "b1e9ab8391a6994bf12dc2f580720b665a2604a007ea3b1c1ba1a7279828eb83",
+      "url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/od/auctions_query?filter=auction_date:gte:2024-01-01,auction_date:lte:2024-12-31&fields=cusip,security_type,security_term,auction_date,original_security_term,auction_format,allocation_pctage,allocation_pctage_decimals,avg_med_yield,high_yield,low_yield,max_comp_award,min_bid_amt,min_to_issue,multiples_to_bid,multiples_to_issue,offering_amt,comp_accepted,comp_tendered,fima_included,fima_noncomp_accepted,noncomp_accepted,soma_included,soma_accepted,total_accepted,total_tendered,inflation_index_security,floating_rate,reopening,primary_dealer_accepted,primary_dealer_tendered,direct_bidder_accepted,direct_bidder_tendered,indirect_bidder_accepted,indirect_bidder_tendered,pdf_filenm_comp_results&sort=auction_date,cusip&page[size]=1000"
+    },
+    "2025": {
+      "count": 444,
+      "sha256": "58d6dafc2676668971851f7c9fc3e15a39836227e77342cfb4c7d8b54c8d57ad",
+      "url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/od/auctions_query?filter=auction_date:gte:2025-01-01,auction_date:lte:2025-12-31&fields=cusip,security_type,security_term,auction_date,original_security_term,auction_format,allocation_pctage,allocation_pctage_decimals,avg_med_yield,high_yield,low_yield,max_comp_award,min_bid_amt,min_to_issue,multiples_to_bid,multiples_to_issue,offering_amt,comp_accepted,comp_tendered,fima_included,fima_noncomp_accepted,noncomp_accepted,soma_included,soma_accepted,total_accepted,total_tendered,inflation_index_security,floating_rate,reopening,primary_dealer_accepted,primary_dealer_tendered,direct_bidder_accepted,direct_bidder_tendered,indirect_bidder_accepted,indirect_bidder_tendered,pdf_filenm_comp_results&sort=auction_date,cusip&page[size]=1000"
+    }
+  },
+  "excluded_operations": [
+    [
+      "2019-06-21",
+      "9128286T2",
+      "25000000"
+    ],
+    [
+      "2021-12-02",
+      "912810TC2",
+      "25000000"
+    ]
+  ],
+  "operations": [
+    "https://www.treasurydirect.gov/instit/annceresult/press/preanre/2019/BPD_SPL_20190620_4.pdf",
+    "https://www.treasurydirect.gov/instit/annceresult/press/preanre/2021/SPL_20211201_9.pdf"
+  ],
+  "sha256": "024bd6874e9edf01a858f0a0ec3bfdf24a536a072362cff8c73f2fa5b117c70b",
+  "site": "https://fiscaldata.treasury.gov/datasets/treasury-securities-auctions-data/",
+  "source": "U.S. Department of the Treasury, Bureau of the Fiscal Service, Treasury Securities Auctions Data",
+  "terms": "https://fiscaldata.treasury.gov/api-documentation/"
+}

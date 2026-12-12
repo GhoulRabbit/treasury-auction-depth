@@ -1,0 +1,529 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=25mm,vmargin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,fontspec,unicode-math}
+\usepackage{microtype}
+\usepackage[hidelinks,unicode]{hyperref}
+\setmainfont{Times New Roman}
+\setmathfont{texgyretermes-math.otf}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\newcommand{\EE}{\mathbb E}
+\newcommand{\VV}{\operatorname{Var}}
+\newcommand{\one}{\mathbf 1}
+\input{tables.tex}
+\hypersetup{pdftitle={Treasury Auction Depth from Proration and Award Rounding},pdfauthor={Zirun Nie}}
+\begin{document}
+\begin{center}
+{\fontsize{19bp}{23bp}\selectfont\bfseries Treasury Auction Depth from\\Proration and Award Rounding\par}
+\vspace{5pt}{\large Zirun Nie\par}Qiuzhen College, Tsinghua University\par
+13 December 2026 \quad Version 1.0
+\end{center}
+\noindent\textbf{Abstract.}
+ A Treasury auction may attract enough total bids to replace a class of investors yet have too few bids at the original clearing yield. We bound this shortfall using public results. In a divisible relaxation that retains the minimum award, bid increments, the median yield and the ceiling rule for proration, the set of unfilled quantities at the clearing yield is a box with one aggregate ceiling. The bounds give necessary capacity tests for actual ticketed books. Across 1,220 nominal note and bond auctions, removing indirect bids leaves insufficient capacity at the original yield in at least 706 cases under a frozen-book experiment. Total bids alone detect none. Among six continuously issued tenors the frequency of a certified shortfall falls for primary dealers and rises for indirect bidders in every tenor between two eight-year windows. A separate calculation exploits the small excess of awards over supply. Under a stated model of rounding within a cell, a bounded statistic estimates the fraction of an issuance increase that can clear without repricing. We give its sensitivity to individual award adjustments and the dollar grid.
+
+\section{One auction, two notions of replacement}
+
+On 23 December 2025 the US Treasury received \$164.324468 billion of competitive tenders for a five-year note. Of this, \$47.887468 billion came through indirect bids. Even without those bids, \$116.437 billion would have remained against a competitive target under \$70 billion. At first sight this seems a comfortable margin. The high yield was 3.747 percent. Could the remaining bids have filled the offering at that yield?
+
+The answer is no in a static replay of the recognized book. Primary dealers and direct bidders together received \$28.2944625 billion. At the high yield the reported allocation was 68.45 percent. Even a generous allowance for minimum awards and ticket rounding puts their combined demand at or below that yield at no more than \$40.079925 billion. The rest of their tenders did not offer the original price. The difference between \$116.437 billion and \$40.079925 billion is the distinction this paper studies. Section~\ref{sec:example} shows how to reproduce the numbers from the Treasury release \cite{example}.
+
+We ask two questions. How often do the public results alone rule out replacing a class at the clearing yield? And what does the small difference between actual awards and the announced offering reveal about the amount that could have been issued at the same yield? The first question is about an upper bound. The second asks for information about the location of the book inside that bound. A good answer to the first can be a very imprecise answer to the second.
+
+For the first question, we allow the latent bids to be arranged as favorably as possible for replacement. We exploit three details. The Treasury rounds the marginal allocation rate upward. A marginal tender receives at least the minimum denomination and otherwise an award on a specified grid. A median yield below the high yield puts at least half of competitive awards strictly below the stop. Each fact constrains how much of the unsuccessful demand can be at the same yield as the last accepted bid.
+
+Our first result describes the joint feasible region for the unused quantities at that yield by bidder class. Its structure gives a closed-form test for removing a class and a sorting rule for any proportional stress. We prove sharpness in a precisely defined relaxation with fractional multiplicities of admissible tickets. For the actual auction the test is one-sided. It can certify a shortage without observing bidder identities, positions or individual bids.
+
+In 1,220 regular auctions of nominal notes and bonds over 2010--2025 the test certifies an original-yield shortfall after removal of all primary dealer, direct or indirect bids in 854, 302 and 706 auctions, respectively. The same calculation using all tendered volume at every yield finds 707, zero and zero. The change across the sample is especially informative. In a balanced set of six tenors, indirect bids overtake dealer bids in the frequency with which a shortage can be certified. We distinguish this change in a public-information bound from a change in the latent frequency itself.
+
+For the second question, the object of interest is the unused amount at or below the stop relative to the original target. The excess of awards over the offering amount has median \$25,600 in the sample. That excess is small relative to a typical auction, but the rule operates at a scale of one part in ten thousand. The same dollar figure can therefore tell us something about quantities in the hundreds of millions. Individual award rounding matters at this scale as well.
+
+We first give a lower bound conditional on a dollar allowance for those adjustments. We then study a reference model in which the exact allocation rate lies uniformly inside its reporting cell conditional on the size of the marginal book and the reported cell. A difference of two rescaled payoffs recovers, in expectation, a payoff on the actual frozen-book capacity. For the share of an extra issue that could be covered at the stop the statistic stays between zero and two. No density estimation is needed. We isolate the roles of the phase assumption, the dollar grid and the unknown award adjustments. These assumptions play no role in the class-removal counts.
+
+\subsection{Economic scope and related evidence}
+
+The experiment removes recognized orders, holds the other orders fixed and asks a quantity question at the original high yield. Dealers might respond to a customer withdrawal, other investors might bid differently, and bidding strategies could adjust to a larger offering. None of those responses is in the replay. Nor do we infer a change in yields, a welfare effect or the probability that an auction fails. A shortfall can be cleared by moving to a higher yield if sufficient demand is there.
+
+Hortaçsu, Kastl and Zhang \cite{hkz} study strategic bidding and bidder surplus using detailed Treasury auction data. Our information set consists of public releases. In particular, the direct and indirect categories describe submission channels, and the latter is not a nationality classification. Somogyi, Wallen and Xu \cite[Section 3.1]{swx} use quantities and yields including the high and median to study demand elasticity. A secant between two points on a demand curve is complementary to our object, the mass of bids still available at the terminal tick. Two schedules with identical reported yield quantiles can have very different masses at that tick.
+
+The statistical part is related to Vardi's multiplicative censoring problem \cite{vardi}, where a latent variable is multiplied by an independent uniform random variable. The general estimation problem and variants of the noise law have been studied extensively, for example in \cite{acf,cd}. Here the policy target includes the same rounding remainder as the observation. This yields a finite difference for the exact capacity payoff. Using twice the observed rounding remainder is appropriate for a particular linear target under the model. Applying a nonlinear coverage function to that doubled quantity would generally introduce a bias.
+
+\section{Accounting for marginal awards}\label{sec:account}
+
+Let $O$ be the public offering amount. Let $N$ be the accepted noncompetitive amount inside the offering, including the foreign and international monetary authorities (FIMA) noncompetitive allotment when it is inside. The competitive target is $S=O-N$. Federal Reserve System Open Market Account (SOMA) awards are outside the offering in the study sample and are excluded. All quantities are dollars of par unless a different unit is specified.
+
+Index the competitive classes by $i$. Write $T_i$ and $A_i$ for the tendered and awarded amounts and put $A=\sum_i A_i$. Define
+\[
+     E=A-S,\qquad p=j/Q,\qquad Q=10{,}000,\qquad m=Q-j .
+\]
+Here $p$ is the published fraction allotted at the high yield, which we call the \emph{stop}. A reported 68.45 percent means $j=6{,}845$. We focus on $1<j<Q$ and $E\ge0$, both true throughout the sample. Lower yields are more favorable to the issuer.
+
+The auction rules in 31 CFR §§356.20--356.22 \cite{rules,oldrules} prescribe the allocation order, upward rounding of the fraction to the next hundredth of a percentage point, ticket adjustments and award limitations. We use the following operational model of recognized quantities.
+
+\begin{enumerate}
+\item Tenders strictly below the stop are filled in full. Tenders above it are unfilled. At the stop, recognized demand is $D>0$. If $L$ is the amount awarded below the stop, the remaining requirement $R=S-L$ satisfies
+\begin{equation}\label{eq:cell}
+  \frac{j-1}{Q}<\frac{R}{D}\le\frac jQ .
+\end{equation}
+\item In units of the minimum and increment, both \$100 in the sample, a recognized marginal ticket of integer size $d\ge1$ is awarded the nearest integer to $pd$, subject to a minimum of one. We permit either outcome at a half-integer tie. This makes the capacity test conservative with respect to a tie convention.
+\item The awarded amount at the stop is at most $A/2$. We use this implication of the median of accepted competitive amounts being strictly below the stop. The low yield is also strictly below the median in the sample.
+\end{enumerate}
+
+The book is defined at the allocation layer. We use the amount on which the common percentage operates. The Treasury also limits an individual competitive award to 35 percent of the offering less the bidder's applicable net long position. Positions, affiliated accounts and the incidence of binding limits are unavailable in the public class totals. We assume that eligibility adjustments are already reflected in the quantities to which the above allocation equations apply, or that the limits are slack. A further undisclosed reduction \emph{after} applying the common percentage could break those equations. We do not assume that such a change can be modeled as ordinary rounding.
+
+For the replacement experiment we give the surviving book full credit for unused recognized quantity at the stop, even when reallocation might itself encounter an individual limit. Additional constraints on the use of these same orders can only reduce that capacity. We do not restore excluded orders. Count results are conditional on this accounting convention. They do not require a model of how many tickets a bidder submits.
+
+Let $\alpha_i$ be class $i$'s award at the stop, and $y_i$ its unfilled recognized amount there. These are nonnegative. Write $z=\sum_i\alpha_i$, $y=\sum_i y_i$. Then
+\begin{align}
+ L&=A-z, &R&=z-E, &D&=z+y, \label{eq:accounts}\\
+ H&=L+D-S=E+y, & H_i^{\rm book}&=A_i+y_i. \label{eq:cap}
+\end{align}
+$H$ is the headroom above the original competitive target at the stop. $H_i^{\rm book}$ is the entire quantity bid at or below that yield in class $i$. The $E$ in $H$ is essential. A comparison to actual awards and a comparison to the announced supply use different baselines.
+
+\subsection{How much demand can hide behind one dollar of award?}
+
+\begin{lemma}\label{le:k}
+Let $g=\gcd(j,Q)$ and define
+\begin{equation}\label{eq:k}
+ \kappa_j=
+   \max_{1\le k\le j/g}
+   \frac{1}{k}\left\lfloor\frac{(2k+1)Q}{2j}\right\rfloor .
+\end{equation}
+Every ticket satisfies $1\le d/k\le\kappa_j$, where $k$ is its award. Both endpoints are attainable under the tie convention, and $\kappa_j\ge Q/j$.
+\end{lemma}
+\begin{proof}
+With award $k$, the largest permitted ticket is $d_k=\lfloor(k+1/2)Q/j\rfloor$. Its prorated amount is at most $k+1/2$ and strictly greater than $k+1/2-p>k-1/2$. The minimum award rule also permits a ticket of one receiving one. Since $p<1$, no ticket receives more than its size. Write $b=j/g$ and $c=Q/g$. We have $d_{k+b}=d_k+c$. The ratio $(d_k+c)/(k+b)$ is a weighted average of $d_k/k$ and $c/b=Q/j$. But $d_b/b\ge c/b$. Hence the first $b$ awards suffice. Each candidate is an actual ticket under the stated convention.
+\end{proof}
+
+The factor for $p=0.6845$ is two. A two-unit ticket has $1.369$ units before rounding and receives one. A ticket receiving $k\ge2$ has ratio at most $(1+1/(2k))/p<2$. Large marginal bids alone would give a ratio near $1/p$, materially smaller than two. The use of a ticket bound guards against an unobserved number of small bids.
+
+\section{Recovering the feasible set from the release}
+
+Consider the divisible-ticket relaxation. An arbitrary nonnegative real multiplicity of each admissible marginal ticket is allowed, with observed class totals still imposed exactly. Below and above the stop, quantities can be divided without a grid constraint. This relaxation includes every individual-ticket configuration satisfying the accounting model. Its sharp bounds allow fractional repetition even when an actual bidder population could not support such a book.
+
+Put $r=\kappa_j-1>0$ and
+\begin{align}
+ b_i&=\min\{T_i-A_i,\ r A_i\},\label{eq:box}\\
+ U&=\min\left\{\sum_i b_i,\ \frac{rA}{2},\
+               \frac{(m+1)A/2-QE}{j-1}\right\}.\label{eq:u}
+\end{align}
+We assume $0\le A_i\le T_i$ and $(m+1)A/2>QE$. For the proof allow any finite number of classes.
+
+\begin{theorem}[Marginal quantity region]\label{th:box}
+The closure of the possible vectors of unfilled quantities at the stop is
+\begin{equation}\label{eq:set}
+  \mathcal Y=\left\{(y_i):0\le y_i\le b_i,\quad \sum_i y_i\le U\right\}
+\end{equation}
+provided $E+\sum_i b_i>0$. If the original grid and bidder constraints are retained, the set in \eqref{eq:set} is an outer bound under the same allocation equations.
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{le:k}, $y_i\le r\alpha_i$ with $0\le\alpha_i\le A_i$. Also $y_i\le T_i-A_i$. Summing and using the median gives $y\le r A/2$. Substitute \eqref{eq:accounts} in the rate cell. This gives
+\begin{equation}\label{eq:Z}
+       \frac{(j-1)y+QE}{m+1}<z\le\frac{jy+QE}{m}.
+\end{equation}
+The left inequality and $z\le A/2$ give the third ceiling in \eqref{eq:u}, with strict inequality before closure. This proves necessity.
+
+Conversely, take a vector satisfying the box and total bounds, with $E+y>0$ and $y$ strictly below the third ceiling. We can choose $z$ satisfying \eqref{eq:Z} and
+\[
+             y/r\ \le\ z\ \le\ A/2 .
+\]
+Indeed, the left endpoint of \eqref{eq:Z} is strictly below both $A/2$ and its right endpoint, the latter because $y+E>0$. Also $y/r\le A/2$ and $y/r\le jy/m$ by $r\ge m/j$. These comparisons suffice even if the two weak bounds meet. The chosen $z$ exceeds $E$, and the remaining requirement is positive.
+
+Start with $\alpha_i=y_i/r$ and distribute the unused mass $z-y/r$ across the available intervals up to $A_i$. Their total room suffices since $z\le A$. For each class with a positive marginal award, the required ratio $1+y_i/\alpha_i$ lies between one and $\kappa_j$. Split that award between the two endpoint tickets of Lemma~\ref{le:k} in proportions realizing the ratio. Divisible multiplicities make this exact. A zero award requires zero marginal demand.
+
+Place $A_i-\alpha_i$ below and $T_i-A_i-y_i$ above the stop. At least $A/2$ is below. With two distinct lower reported quantiles, place $0.05A$ at the low yield and the balance of the lower block at the median, distributing both across classes to meet their lower totals. This realizes the quantile thresholds. The model places no further constraints on lower yields. Finally, boundary vectors are limits of strict ones. Scale a positive vector down slightly if needed. When $E=0$ the zero vector is a limit along a coordinate with positive box bound, which exists by hypothesis.
+\end{proof}
+
+\subsection{Withdrawal stresses}
+
+Let $v_i\in[0,1]$ be the retained fraction of every order in class $i$. The replay is proportional within class. It is a scenario on quantities, so a fractional stress need not preserve whole tickets. Assume noncompetitive awards remain in place. If the sum of surviving quantities through the stop is below $S$, some higher-yield demand or new order would be needed.
+
+\begin{corollary}\label{cor:keep}
+Order the classes by decreasing $v_i$. The supremum of surviving capacity through the stop is
+\begin{equation}\label{eq:max}
+ \sum_i v_i A_i+
+ \sum_i v_i\min\left\{b_i,\left(U-\sum_{h<i}b_h\right)_+\right\}.
+\end{equation}
+The infimum is $\sum_i v_i A_i$. For removal of a whole class $g$ the upper endpoint reduces to
+\begin{equation}\label{eq:drop}
+   K_{-g}=A-A_g+\min\left\{U,\ \sum_{i\ne g}b_i\right\}.
+\end{equation}
+\end{corollary}
+\begin{proof}
+Capacity is $\sum_i v_i(A_i+y_i)$. In the set of Theorem~\ref{th:box}, any unused room on a higher-weight coordinate can receive mass from a lower-weight coordinate without reducing the objective. Filling greedily gives \eqref{eq:max}. Zero is in the closure and minimizes every nonnegative direction. The last formula follows by taking all retained fractions equal to one except $v_g=0$.
+\end{proof}
+
+We count a certificate only for a strict inequality $K_{-g}<S$. Equality is deliberately left undecided. If the upper endpoint is higher than $S$, there exists a relaxed book with enough quantity. That fact leaves open whether the actual book does. A count of certificates is a lower bound on the number of frozen-book shortages under the allocation assumptions.
+
+\subsection{Reproducing the five-year example}\label{sec:example}
+
+The Treasury release \cite{example} gives the figures in Table~\ref{tab:actual}. The offering is \$70 billion. Noncompetitive awards inside it total \$116.9702 million, including \$5 million of FIMA. Thus $S=\$69{,}883.0298$ million and $E=\$40{,}700$. The separate SOMA award of \$7,460.2523 million is excluded. The median of 3.692 percent is below 3.747 percent.
+
+\begin{table}[htbp]\centering
+\caption{Five-year note of 23 December 2025, millions of dollars of par}\label{tab:actual}
+\setlength{\tabcolsep}{5bp}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Class&$T_i$&$A_i$&$b_i$&$K_{-i}$\\\midrule
+Primary dealer&88,708.0000&6,175.4625&6,175.4625&75,616.4680\\
+Direct&27,729.0000&22,119.0000&5,610.0000&60,238.3930\\
+Indirect&47,887.4680&41,588.6080&6,298.8600&40,079.9250\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Here $r=1$, so $b_i$ is the smaller of each award and the unawarded amount. The aggregate ceiling $U$ is \$16,112.6649 million, rounded to four decimals. Without indirect bids the two remaining box bounds sum to \$11,785.4625 million, below that ceiling. Add this amount to the remaining awards of \$28,294.4625 million to obtain the upper endpoint in the introduction. A direct-bidder withdrawal also certifies a shortage. For primary dealers alone the upper endpoint exceeds the target and the test is inconclusive.
+
+\section{Evidence from public results}\label{sec:emp}
+
+\subsection{Coverage and source checks}
+
+We use the Bureau of the Fiscal Service's Treasury Securities Auctions Data \cite{fiscal}. The filter is by auction date, 1 January 2010 through 31 December 2025. Of 5,439 records, 3,881 are outside notes and bonds, 190 are inflation indexed and 146 are floating rate. Two \$25 million transactions, on 21 June 2019 and 2 December 2021, were live small-value contingency exercises \cite{test19,test21}. We exclude them. The remaining 1,220 regular auctions offered \$40.089 trillion. Reopenings enter on their own auction dates. We use the reported term, mapping a reopening with ten or eleven additional months to the next full year. The resulting maturities are two, three, five, seven, ten, twenty and thirty years.
+
+We matched every date and security identifier to a separate TreasuryDirect distribution of the results \cite{td}. All 26,840 comparisons of 22 fields or accounting combinations agreed. The channels have a common official origin. We also checked the sums of class tenders and awards, the totals including noncompetitive and SOMA amounts, the bid and award increments, the number of decimal places, and the ordering of reported yields. The reported $j$ ranges from 26 to 9,989. The sample has four zero values of $E$ and no negative ones. The maximum is \$560,800.
+
+Primary dealers here bid for their own account. Direct bidders bid directly for their own account outside the primary dealer category. Indirect bids are customer bids through a submitter, including qualifying official bids \cite{faq}. Removal of primary dealer proprietary bids leaves customer orders in place, even if a dealer submitted them. An outage affecting the submission channel itself would require additional linkage data.
+
+\subsection{The value of the allocation rules}
+
+\begin{table}[htbp]\centering
+\caption{Certified shortfalls after complete removal, out of 1,220 auctions}\label{tab:rules}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Restrictions used&Primary dealer&Direct&Indirect\\\midrule
+\RestrictionRows
+\bottomrule
+\end{tabular}
+\end{table}
+
+The first row of Table~\ref{tab:rules} credits every surviving bid, at every yield. All other rows retain this tender bound. Lots adds the ticket ratio from Lemma~\ref{le:k}. Rate adds the aggregate rate-cell inequality in \eqref{eq:u}. Median tightens $z\le A$ to $z\le A/2$ wherever that ceiling occurs. Without Lots, remove the $r$ terms from the box and aggregate constraints. Without Rate, remove the last term of \eqref{eq:u}. More restrictive information sets can only add certificates. No full-exit case is exactly on the final boundary.
+
+For primary dealers, all-yield tenders already detect many shortages. For the other two classes every auction has sufficient all-yield tenders after their removal. The rate and median together detect 296 direct and 640 indirect cases. The full ticket bound adds six and 66, respectively. Even dropping the median restriction, the combination of Rate and Lots certifies 198 direct and 640 indirect cases. The incremental value of a field depends on what is already known.
+
+A certificate can reflect a substantial gap. Conditional on certification, the median of $(S-K_{-g})/O$ is 16.55 percent for primary dealers, 9.44 percent for direct bidders and 36.40 percent for indirect bidders. These are minimum deficits, computed with the most favorable surviving book permitted by the relaxation.
+
+\begin{table}[htbp]\centering
+\caption{Proportional withdrawal of one class, number of certified shortages}\label{tab:withdraw}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Fraction removed&Primary dealer&Direct&Indirect\\\midrule
+\RemovalRows
+\bottomrule
+\end{tabular}
+\end{table}
+
+For the proportional stresses in Table~\ref{tab:withdraw}, the retained part of the stressed class also keeps its share of unfilled marginal demand. Removing half of indirect orders certifies 468 shortages. Removing half of proprietary dealer orders certifies 298. A full withdrawal gives precise meaning to the replacement question. It need not be a plausible frequency model for an outage.
+
+\begin{table}[htbp]\centering
+\caption{Full-exit certificates by maturity and period}\label{tab:tenors}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Sample&Auctions&Primary dealer&Direct&Indirect\\\midrule
+\TenorExits
+\bottomrule
+\end{tabular}
+\par\smallskip
+\begin{minipage}{.92\linewidth}\small
+Six denotes the six maturities with twelve auctions in each year. The two eight-year periods use these maturities only. Maturity rows use all available dates for the given tenor.
+\end{minipage}
+\end{table}
+
+\subsection{A change in which class is hardest to replace}
+
+For each of the six continuously issued maturities we observe twelve auctions a year. This avoids giving a change in tenor composition the appearance of a time effect. Between 2010--2017 and 2018--2025 the primary dealer count falls from 506 to 320 per 576. The indirect count rises from 282 to 378. In tenor order two, three, five, seven, ten and thirty, the changes in dealer counts are $-31,-19,-38,-35,-28,-35$. The corresponding indirect changes are $10,19,29,16,21,1$. The last is small. Direct-bidder changes have both signs.
+
+One reason to expect such a shift is visible in average shares of competitive awards. The proprietary dealer share fell from 40.63 to 20.91 percent, and the indirect share rose from 45.93 to 61.71 percent. The share alone omits how much unfilled quantity other classes may have at the stop. Changes in both the true shortage rate and the tightness of the public bounds can affect the counts. We make no causal attribution to a change in investor preferences or bidding strategy.
+
+\section{What the excess award reveals}
+
+The feasible set can give a sharp negative answer to a withdrawal question and still allow a wide range for $H$. A second measurement uses the exact amount in excess of the offering after removal of SOMA. For each auction set
+\begin{equation}\label{eq:rho}
+    \rho=z-pD,\quad X=E-\rho=pD-R,\quad
+    \ell=D/Q,\quad u=X/\ell .
+\end{equation}
+The dollar adjustment $\rho$ aggregates all individual deviations from proportional awards at the stop. $X$ is the excess that would result from the upward rounding of the rate alone. By \eqref{eq:cell}, $0\le X<\ell$ and $u\in[0,1)$. An accounting identity gives
+\begin{equation}\label{eq:H}
+          H=D-R=m\ell+X .
+\end{equation}
+Both $X$ and the target contain the same $u$. A large $E$ can arise from substantial marginal volume, a favorable position in the rounding cell, positive ticket adjustments, or a combination.
+
+If a bound $|\rho|\le B$ is defensible, then
+\begin{equation}\label{eq:floor}
+  D>Q(E-B)_+,\qquad
+  H\ge (m+1)(E-B)_+,\qquad H\le E+U.
+\end{equation}
+The strict first inequality uses $D>0$. For the second, $H=m\ell+X$ and $\ell>X$. The last follows from Theorem~\ref{th:box}. The lower bounds require no phase distribution. Each marginal ticket is adjusted by less than or equal to one \$100 unit in absolute value. The sample does not give the number of marginal tickets. A budget of \$1,000 is a scenario for their aggregate signed adjustment, with no assumption that there were only ten bids. At $B=0$ the illustration omits the adjustment. The baseline should be read as a benchmark calculation.
+
+For December 2025's example, $m=3{,}155$ and $E=\$40{,}700$. Under $B=\$1{,}000$ the marginal quantity exceeds \$397 million. The headroom is at least \$125.2932 million. Its upper bound from the class calculation is over \$16 billion. More structure is needed to place the capacity inside this interval.
+
+\section{A measurement model for the rounding remainder}
+
+\subsection{An exact payoff identity}
+
+Fix the offering amount, the stop quantity $D$ and the published cell $j$. In a continuous reference experiment, take the position $u$ in \eqref{eq:rho} to be uniform on $[0,1)$ conditional on these variables. Then $X$ is uniform on $[0,\ell)$. This is a local smoothness benchmark for the residual requirement inside a single rate cell. It would hold, for example, if a continuously varying component of the requirement had constant conditional density across the cell and the stop book stayed fixed. It is stronger than a uniform histogram of the published percentage. The actual process has a dollar grid, and conditioning further on a signal requires the benchmark to hold conditional on that signal.
+
+\begin{theorem}[Payoff on the unused book]\label{th:score}
+Let $q$ be a bounded measurable function of dollar headroom. Under the continuous reference experiment define
+\begin{equation}\label{eq:score}
+    \Psi_{m,q}(x)=(m+1)q((m+1)x)-m q(mx).
+\end{equation}
+Conditional on $D,j,O$, the expectation of $\Psi_{m,q}(X)$ equals the expectation of $q(H)$. The identity also holds for a locally integrable $q$ whenever the displayed expectations are finite.
+
+For a proposed extra amount $tO$, $t>0$, set $q_t(h)=\min\{h/(tO),1\}$ for $h\ge0$. The score is nonnegative and bounded above by $2-1/(m+1)$. For the linear payoff $q(h)=h$ the score is $(2m+1)X$. For stop demand itself $2QX$ has conditional expectation $D$.
+\end{theorem}
+
+\begin{proof}
+The conditional integral of $\ell\Psi_{m,q}(X)$ is
+\[
+ \int_0^\ell (m+1)q((m+1)x)\,dx-\int_0^\ell m q(mx)\,dx
+   =\int_{m\ell}^{(m+1)\ell}q(s)\,ds .
+\]
+The right side equals $\ell\EE[q(m\ell+X)\mid D,j,O]$ by uniformity. For the capped payoff let $v=x/(tO)$. Direct substitution gives
+\begin{equation}\label{eq:tent}
+ \Psi_{m,q_t}(x)=
+ \begin{cases}
+ (2m+1)v,& 0\le v\le 1/(m+1),\\
+ m+1-m^2v,&1/(m+1)<v<1/m,\\
+ 1,&v\ge1/m .
+ \end{cases}
+\end{equation}
+The maximum occurs at the first kink. The two linear identities use $\EE X=\ell/2$.
+\end{proof}
+
+The score for an individual auction can exceed one. The target is the average \emph{fraction of additional par} covered. Full coverage of the entire increment is a separate event. Clipping the scores before averaging would change the expectation. The formula for $H$ also explains the two adjacent scale factors in \eqref{eq:score}. Replacing $H$ by the unawarded part of a continuously prorated tie would omit $X$.
+
+For comparison take $q_t$ with $m\ell=tO$. The true additional amount is fully covered for every phase. The proxy $q_t((2m+1)X)$ can be much smaller than one near zero and is never above one. Its expectation is strictly below one. The short decreasing part of \eqref{eq:tent} is the adjustment needed when scoring a capped quantity.
+
+\subsection{What remains under discretization and rounding error}
+
+\begin{proposition}\label{pr:robust}
+Suppose the conditional distribution function of $u$ is within $\delta$ of uniform in supremum distance on $[0,1]$. Then
+\[
+ \left|\EE[\Psi_{m,q_t}(X)-q_t(H)\mid D,j,O]\right|\le3\delta.
+\]
+If all multiples of a dollar increment $\Delta$ for $R$ within its rate cell have equal conditional probability, one may take $\delta=\min(1,\Delta/\ell)$.
+
+Given $E$ and $|\rho|\le B$, the minimum possible value of the score over the interval
+\[
+           I_B=[(E-B)_+,E+B]
+\]
+is the lesser of the two endpoint scores. The maximum is the greater endpoint score or, when $tO/(m+1)\in I_B$, the peak value in Theorem~\ref{th:score}.
+\end{proposition}
+
+\begin{proof}
+For a function of bounded variation on $[0,1]$, integration by parts bounds the change in expectation by $\delta$ times its total variation. The score as a function of $u$ has variation at most $3-2/(m+1)$, by \eqref{eq:tent}. The true payoff is increasing and varies by at most $1/(m+1)$. Indeed, when $tO$ is between $m\ell$ and $(m+1)\ell$ the variation is $1-m\ell/(tO)$, and beyond the latter endpoint it is $\ell/(tO)$. For a lower threshold it is zero. Combine these bounds with the exact identity.
+
+On the grid the values of $X$ in $[0,\ell)$ have form $a+k\Delta$ for $0\le k<h$, where $0\le a<\Delta$ and $a+(h-1)\Delta<\ell\le a+h\Delta$. At the first and last grid points both the left and right limits of the empirical distribution differ from the continuous distribution by at most $\Delta/\ell$. For example at the first right limit, $\ell/h-a\le\Delta$, and at the last left limit, $a+(h-1)\Delta-(h-1)\ell/h\le\Delta$. The other two follow from the distance to the endpoints and the same inequalities. The discrepancies along each sequence of limits are affine in the grid index. This proves the grid claim. Finally \eqref{eq:tent} increases, then decreases, then is constant. These monotonicities give the extremal scores on $I_B$.
+\end{proof}
+
+The equal-grid model in this proposition is a separate assumption. A restriction to some grid points because of the bidding process, or concentration near a focal amount, can produce larger discrepancies. A sufficient extra allowance is the total variation distance of the actual grid distribution from the equal-weight grid distribution. The proposition requires no independence across auction dates for its expectation statement.
+
+There is an observable conservative diagnostic for the grid term. Since $\ell>X\ge(E-B)_+$, use
+\begin{equation}\label{eq:grid}
+       d_B=\min\{1,\Delta/(E-B)_+\},
+\end{equation}
+with value one for a zero denominator. Conditional on a fixed cell and book, this is at least the grid discrepancy bound for every admissible observation. If $s_-,s_+$ denote the interval extrema in Proposition~\ref{pr:robust}, the equal-grid assumption and the budget imply
+\[
+   \EE[s_- -3d_B]\le \EE[q_t(H)]\le \EE[s_+ +3d_B].
+\]
+Sample averages estimate the corresponding expectations. The interval of raw scores alone accounts for the dollar allowance. The grid correction and deviations from uniformity are separate. Neither the raw interval nor this expectation inequality is a confidence interval for a realized sample.
+
+\subsection{How much extra par fits at the same yield?}
+
+\begin{table}[htbp]\centering
+\caption{Scale of the rounding signal and the reference estimates}\label{tab:signal}
+\setlength{\tabcolsep}{4.1bp}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Sample&$n$&$O$ (bn)&$E$ (USD)&$D$ (mn)&$D/O$&$H/O$&1\% covered\\\midrule
+\GroupDepth
+\bottomrule
+\end{tabular}
+\par\smallskip
+\begin{minipage}{.98\linewidth}\small
+The offering and excess are observed means. The next four columns average the rate-only scores from Theorem~\ref{th:score}, using $X=E$. The last three are percentages. Period rows have the same six maturities as Table~\ref{tab:tenors}.
+\end{minipage}
+\end{table}
+
+In the rate-only calculation the mean score for tie volume is \$921.7 million. Relative to each offering, the mean score is 2.88 percent. Mean headroom is 1.39 percent of the offering. These are different quantities. A large bid at the stop may have been almost entirely awarded. At an additional issue size of one percent the estimated mean share covered is 67.59 percent.
+
+The balanced six-tenor comparison also illustrates the role of normalization. Mean dollar tie volume in the reference calculation declines from \$1.004 billion to \$908 million. At the same time mean offered size increases from \$26.66 to \$40.95 billion. The average ratio of tie volume to supply falls from 3.65 to 2.21 percent. A decline in relative capacity can be substantially larger than the decline in the dollar amount. Table~\ref{tab:signal} uses the mean of ratios for the relative quantities throughout.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}
+\begin{axis}[width=.97\linewidth,height=7.4cm,xmin=0,xmax=10,ymin=0,ymax=100,
+xtick={0,1,2,3,4,5,6,7,8,9,10},ytick={0,20,40,60,80,100},
+xlabel={Extra par as a share of the offering (\%)},ylabel={Mean coverage score (\%)},
+tick label style={font=\small},legend style={font=\small,draw=none,at={(.97,.96)},anchor=north east},
+axis lines=left,clip=false]
+\addplot[black,thick,mark=*,mark repeat=10,mark size=1.2pt] coordinates {\CurveEarly};
+\addlegendentry{2010--2017}
+\addplot[black,thick,dashed,mark=square,mark repeat=10,mark size=1.4pt] coordinates {\CurveLate};
+\addlegendentry{2018--2025}
+\end{axis}
+\end{tikzpicture}
+\caption{Fraction of an extra amount covered at the existing stop, six maturities. Each point averages the bounded rate-only score over 576 auctions. The first plotted increment is 0.1 percent. The curves are raw score averages with no monotonicity imposed.}\label{fig:curve}
+\end{figure}
+
+\begin{table}[htbp]\centering
+\caption{Coverage across issuance stresses, percent}\label{tab:curve}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+Extra par&All&2010--17&2018--25&Floor&Ceiling\\\midrule
+\StressCurve
+\bottomrule
+\end{tabular}
+\par\smallskip
+\begin{minipage}{.95\linewidth}\small
+The first column gives the percentage increase relative to the offering. The next three use the reference model. Floor averages the deterministic coverage bound with $B=\$1{,}000$. Ceiling uses $E+U$ and no adjustment budget. Both bounds use all 1,220 auctions.
+\end{minipage}
+\end{table}
+
+At one percent extra par, the bounds with a \$1,000 adjustment allowance give a mean floor of 43.34 percent and a mean ceiling of 99.24 percent. The phase calculation adds a great deal of information only if its assumptions are credible. The floor alone certifies complete coverage of this particular increment on 254 dates under the dollar allowance. At five percent it does so on fifteen dates.
+
+\begin{table}[htbp]\centering
+\caption{Sensitivity to aggregate ticket adjustments}\label{tab:sens}
+\setlength{\tabcolsep}{4.25bp}
+\begin{tabular}{@{}rrrrrrrrr@{}}
+\toprule
+$B$ (USD)&Floor&Low&High&Grid&$H$ low&$H$ high&Full 1&Full 5\\\midrule
+\NoiseBounds
+\bottomrule
+\end{tabular}
+\par\smallskip
+\begin{minipage}{.98\linewidth}\small
+Floor is mean guaranteed coverage of a one percent increment. Low and High are mean score extrema for that increment. Grid is $100$ times the mean of \eqref{eq:grid} with $\Delta=\$100$. The $H$ columns give mean linear score bounds as percentages of the offering. Full 1 and Full 5 count guaranteed complete coverage at one and five percent.
+\end{minipage}
+\end{table}
+
+The mean coverage score under a \$1,000 budget can range from 64.83 to 70.88 percent before any adjustment for phase misspecification. The conservative grid diagnostic adds up to about 16.95 percentage points on either side on the sample analogue of the expectation bound. At \$10,000 the raw score range itself is very wide. This sensitivity is important. The administrative residual is informative, but it is small enough for institutional details to have first-order effects.
+
+\subsection{A diagnostic on coarser rate cells}
+
+We can check an analogue of the phase argument without seeing $D$. Measure headroom in units of the marginal book itself, so the true value is $H/D=1-R/D$. The fine rate places this in $[m/Q,(m+1)/Q)$. Use the midpoint as a high-resolution reference. Now pretend the allocation is published in ticks of $b/Q$ instead of $1/Q$, where $b$ divides $Q$. Put
+\[
+   J=\lceil j/b\rceil,\qquad m_b=Q/b-J,\qquad
+   x_b=(bJ-j+1/2)/Q.
+\]
+The coarser ceiling is determined by the fine cell. The midpoint approximation to its remainder in units of $D$ is $x_b$. Compare the coarsened score $(m_b+1)q((m_b+1)x_b)-m_b q(m_bx_b)$ with $q((m+1/2)/Q)$. This comparison includes $m_b=0$, for which the second term vanishes. We use $q(h)=\min(1,h/s)$ for the thresholds $s$ shown in Table~\ref{tab:coarse}.
+
+\begin{table}[htbp]\centering
+\caption{Coarsened rate diagnostic in units of the marginal book}\label{tab:coarse}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$b$&Mean phase&10\%&25\%&50\%&75\%&100\%\\\midrule
+\CoarseGrid
+\bottomrule
+\end{tabular}
+\par\smallskip
+\begin{minipage}{.93\linewidth}\small
+Mean phase averages $Qx_b/b$. The other columns report mean coarsened scores less mean fine-cell midpoint payoffs, in percentage points. Sample size 1,220.
+\end{minipage}
+\end{table}
+
+The largest absolute discrepancy over these twenty comparisons is 2.14 percentage points after rounding to two decimals. This is a diagnostic at coarser resolutions. The comparison cancels the scale $D$, which is precisely the missing variable in the dollar problem. Agreement at this scale cannot resolve conditional dependence between $D$ and the location within the finest cell. A histogram of published allocations near uniform would face the same issue.
+
+\section{Which reported statistics help assess capacity?}
+
+A small replay exercise uses the payoff identity to compare rules for predicting the covered share. The signals are available at the release. The target is latent at that same date. We assess it using a historical calibration window.
+
+Let $Y=q_t(H)$, let $f_0$ be a predictor based on tenor, and let $f_1$ also use a published signal. The gain in squared error is
+\[
+    (Y-f_0)^2-(Y-f_1)^2
+         =(f_0-f_1)(f_0+f_1-2Y).
+\]
+If the phase assumption holds conditional on the predictors and their calibration data as well as $D,j,O$, we can replace $Y$ on the right with $\Psi_{m,q_t}(X)$ in expectation. There is no need to recover $Y^2$. For fixed predictions, extrema from an adjustment budget follow by evaluating the linear expression at both endpoint scores from Proposition~\ref{pr:robust}.
+
+We use the six balanced tenors. On 2010--2017, $f_0$ is the tenor mean of rate-only scores, clipped to $[0,1]$ after averaging. The second rule splits the same tenor sample into observations at or below its historical signal median and those above. It uses the corresponding group mean, again clipped after averaging. All splits and predictions are frozen for 2018--2025. We evaluate all three signals separately.
+
+\begin{enumerate}
+\item The yield gap is the high yield less the median yield, expressed in increments of 0.001 percentage point.
+\item The tender ratio is $(\sum_i T_i+N)/O$. Using the original offering as denominator avoids placing the award excess in the denominator of the signal. The release's conventional bid-to-cover calculation uses actual awards inside the offering.
+\item The unfilled rate is $1-p$, the complement of the published marginal percentage. It has a mechanical role in headroom since $H=(1-p)D+X$.
+\end{enumerate}
+
+\begin{table}[htbp]\centering
+\caption{Squared-error gain over the tenor rule, 576 evaluation auctions}\label{tab:predict}
+\begin{tabular}{@{}rlrrrr@{}}
+\toprule
+Extra (\%)&Signal&Gain&Low&High&Years positive\\\midrule
+\PredictionRows
+\bottomrule
+\end{tabular}
+\par\smallskip
+\begin{minipage}{.93\linewidth}\small
+Gains are multiplied by 1,000. Low and High vary the evaluation-period score over a \$1,000 adjustment budget, holding the trained rules fixed. Years positive is the number of the eight evaluation years with positive mean rate-only gain.
+\end{minipage}
+\end{table}
+
+At the one percent stress the unfilled-rate split improves the reference score by 0.01379 in squared-share units, with a positive mean in six of eight years. The yield-gap and tender-ratio splits are close to zero at this stress, with evaluation-budget ranges crossing zero. At the two percent stress the tender-ratio split also performs better than the tenor-only benchmark. These results concern coarse, precomputed splits. They do not measure the information content of all possible uses of a demand curve.
+
+The price of using the more ambitious statistical result is particularly clear here. Conditioning on more signals can make an allocation-cell approximation worse. The reported median may itself move when the residual demand moves. The evaluation also uses the same published percentage to form one signal and the score. Its mechanical usefulness is part of the experiment. We report the full set of horizons and annual signs as descriptive comparisons and attach no independent-auction significance claims.
+
+\section{Implications for disclosure}
+
+Two different information gaps appear in these calculations. The first is the distribution of unfilled bids across investor classes. Knowing the rate and total awards can already rule out many replacements, even after granting survivors favorable within-class allocations. The second is the scale of the entire marginal book. The excess award conveys a noisy measurement of this scale. Its usefulness changes sharply with the treatment of rounding.
+
+One extra public quantity would make the aggregate question considerably simpler. Reporting unfilled recognized par at the stop, $y$, would give $H=E+y$ exactly under the accounting convention. Publishing $D$ alone would pin down the scale and reduce the unresolved interval for $H$ to width $D/Q$ by \eqref{eq:cell}. A class breakdown of $y$ would in turn give every proportional replay in Corollary~\ref{cor:keep} directly. These improvements require no disclosure of bidder identities in the formulas. Disclosure risk for small cells would still need separate evaluation.
+
+An empirical validation using a confidential sample could compare the scalar $X/\ell$ with the uniform benchmark conditional on the stop quantity, then compare the observed $\rho$ with the dollar budgets here. Absent those fields, the class-removal certificates and the model-dependent coverage estimates warrant different levels of confidence.
+
+\section*{Replication}
+
+The repository contains the filtered Treasury snapshot, the field mapping, hashes of the annual API responses and the public result filenames. Run \texttt{python verify.py} from the repository with Python 3.10 or later. The standard library suffices. The program regenerates the bounds, historical evaluation, numerical table rows and figure coordinates. The optional source retrieval and TreasuryDirect comparison use the network. The local run uses no network, credentials, private orders or proprietary data.
+
+Capacity comparisons use rational numbers, with strict inequalities tested before displaying rounded values. Scores and sample averages use floating point. Independent finite checks enumerate small books at several rate grids, invert the projected constraints at vertices, compare the sorting rule to vertex maximization, and integrate the piecewise linear payoff identity over rational examples. The checks test the algebra and implementation. They do not test the presence of hidden award adjustments in a particular auction.
+
+\section*{Acknowledgment}
+The author thanks Astra, the OpenAI Codex assistant, for selecting the question, deriving the bounds and payoff identity, retrieving and checking the data, writing and running the replication software and drafting this paper. The author specified the research and reproducibility objectives. All auction records are from the US Department of the Treasury. The experiments and interpretations are independent of the Treasury.
+
+\begin{thebibliography}{99}
+\bibitem{acf} M. Asgharian, M. Carone and V. Fakoor.
+Large-sample study of the kernel density estimators under multiplicative censoring.
+\href{https://arxiv.org/abs/1205.6275}{arXiv:1205.6275}, 2012.
+\bibitem{cd} F. Comte and C. Dion.
+\href{https://helios2.mi.parisdescartes.fr/~comte/mult_censoring_30122015.pdf}{Nonparametric estimation in a multiplicative censoring model with symmetric noise}. Working paper.
+\bibitem{hkz} A. Hortaçsu, J. Kastl and A. Zhang.
+\href{https://doi.org/10.1257/aer.20160675}{Bid shading and bidder surplus in the US Treasury auction system}.
+\emph{American Economic Review} 108 (2018), 147--169.
+\bibitem{swx} F. Somogyi, J. Wallen and L. Xu.
+\href{https://www.hbs.edu/ris/Publication\%20Files/26-033_9bebc98f-09f9-4485-aae6-972388865b19.pdf}{What Treasury auctions reveal about investor demand}.
+Harvard Business School Working Paper 26-033, version 2 December 2025, Section 3.1.
+\bibitem{vardi} Y. Vardi.
+\href{https://doi.org/10.1093/biomet/76.4.751}{Multiplicative censoring, renewal processes, deconvolution and decreasing density. Nonparametric estimation}.
+\emph{Biometrika} 76 (1989), 751--761.
+\bibitem{rules} US Department of the Treasury.
+\href{https://www.govinfo.gov/content/pkg/CFR-2025-title31-vol2/xhtml/CFR-2025-title31-vol2-part356.html}{Uniform Offering Circular for the Sale and Issue of Marketable Book-Entry Treasury Bills, Notes, and Bonds}. 31 CFR Part 356, especially §§356.12--13 and 356.20--22, 2025 edition.
+\bibitem{oldrules} US Department of the Treasury.
+\href{https://www.govinfo.gov/content/pkg/CFR-2010-title31-vol2/pdf/CFR-2010-title31-vol2-sec356-20.pdf}{Determination of auction awards} and
+\href{https://www.govinfo.gov/content/pkg/CFR-2010-title31-vol2/pdf/CFR-2010-title31-vol2-sec356-21.pdf}{proration}. 31 CFR §§356.20--21, 2010 edition.
+\bibitem{fiscal} Bureau of the Fiscal Service.
+\href{https://fiscaldata.treasury.gov/datasets/treasury-securities-auctions-data/}{Treasury Securities Auctions Data}, updated table, auction years 2010--2025.
+\href{https://fiscaldata.treasury.gov/api-documentation/}{API documentation and license}.
+\bibitem{td} US Treasury, TreasuryDirect.
+\href{https://www.treasurydirect.gov/auctions/announcements-data-results/}{Auction announcements, data and results}. Securities search service, note and bond cohorts. Data accessed 13 December 2026, Beijing time.
+\bibitem{faq} US Treasury, TreasuryDirect.
+\href{https://www.treasurydirect.gov/help-center/faqs/auction-faqs/}{FAQs about auctions}, definitions of primary dealer, direct bidder and indirect bidder.
+\bibitem{example} US Treasury.
+\href{https://www.treasurydirect.gov/instit/annceresult/press/preanre/2025/R_20251223_3.pdf}{Auction results, five-year note 91282CPR6}, 23 December 2025, especially footnotes 1--6.
+\bibitem{test19} US Treasury.
+\href{https://www.treasurydirect.gov/instit/annceresult/press/preanre/2019/BPD_SPL_20190620_4.pdf}{Live small-value contingency auction operation, 9128286T2}. Announcement of 20 June 2019.
+\bibitem{test21} US Treasury.
+\href{https://www.treasurydirect.gov/instit/annceresult/press/preanre/2021/SPL_20211201_9.pdf}{Live small-value contingency auction operation, 912810TC2}. Announcement of 1 December 2021.
+\end{thebibliography}
+\end{document}
