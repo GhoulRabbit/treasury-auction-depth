@@ -1,20 +1,24 @@
 # Treasury Auction Depth from Proration and Award Rounding
 
-Zirun Nie · Qiuzhen College, Tsinghua University · 13 December 2026 · Version 1.0
+Zirun Nie · Qiuzhen College, Tsinghua University · 13 December 2026 · Version 2.0
 
 [Paper (PDF)](paper.pdf) · [Paper page](https://ghoulrabbit.github.io/treasury-auction-depth/) · [TeX source](paper.tex)
 
-## Can the remaining bidders fill a Treasury auction at the original yield if one class withdraws?
+[First version](https://github.com/GhoulRabbit/treasury-auction-depth/blob/f200008d283a752146fff3a5bc36a9d681759605/paper.pdf) · [Original code and date](https://github.com/GhoulRabbit/treasury-auction-depth/tree/f200008d283a752146fff3a5bc36a9d681759605)
 
-Public tender totals alone miss many certified shortfalls. In 1,220 regular US nominal note and bond auctions, a frozen-book test identifies 854 shortfalls on removing primary dealer orders, 302 for direct bidders and 706 for indirect bidders. All-yield tender totals identify 707, zero and zero.
+## Can the same US Treasury auction book replace any one of three investor classes?
 
-The paper projects the allocation restrictions onto the unfilled quantities at the stop. The resulting box with an aggregate ceiling is sharp in a divisible-ticket relaxation. For ticketed books meeting the accounting assumptions the test is one-sided. It does not model how people would rebid.
+The Treasury publishes tender and award totals by class. It does not publish the remaining orders by class at the last accepted yield. We recover the joint outcomes of removing primary dealer, direct and indirect bids, one class at a time, restoring the book between tests.
 
-A second result uses the small excess of actual awards over supply. An explicit bounded score measures the expected share of an extra issue that would be covered, under a stated model of the location within a rounding cell. The paper reports sensitivity to award adjustments and discretization.
+In 1,220 nominal note and bond auctions, 3,358 of the 9,760 auction and outcome pairs need at most five orders at the stop. The next pair needs 103,438 under ordinary rounding with ties allowed either way, or 28,641 if arbitrary downward award adjustments are permitted after proration. The release does not reveal actual ticket counts. In the common range from five through 28,640, a shortfall is forced in 868, 323 and 776 auctions after the three respective withdrawals. These counts refer to a frozen book at the original yield.
 
-## 美国国债拍卖中一类投标人退出后，剩余需求能按原收益率接下发行量吗？
+On 10 August 2011, any two withdrawal tests could succeed on the same book. All three together would require over $1.89 billion more unused par than the public median and rate permit. The paper gives three four-ticket books that reproduce the separate pairs.
 
-固定其余报价，在 2010 至 2025 年的 1,220 场常规固定利率名义附息国债拍卖里，间接投标全部退出后，单看总申购量找不到确定的短缺。利用逐笔最低配售额、收益率分位数与比例向上取整规则，在文中列出的配售条件下，至少 706 场会有缺口。另用超额配售的尾数构造条件估计，区分规则给出的界和依赖额外假设的结果。
+A second result uses the difference between awards and supply to study the fraction of a larger issue that could clear without repricing. The score identity uses an explicit conditional model for rate rounding. The withdrawal results do not use that model.
+
+## 美国国债拍卖中，原收益率下的剩余需求能否接下任何一类投标人的份额？
+
+把同一份订单恢复原状后，分别撤去一级交易商自营投标、直接投标和间接投标。2010 至 2025 年的 1,220 场拍卖中，有 132 场分别看三种退出都可能补齐。要求三次测试共用一份原始订单时，只有 128 场容许三次都补齐。另有 280 场无论撤掉哪一类都必然短缺。这组结论适用于边际配售笔数上限介于 5 与 28,640 之间的文中模型，逐笔向下调减也容许。公开结果未披露实际笔数。
 
 ## Relation to earlier work
 
@@ -24,14 +28,29 @@ Hortaçsu, Kastl and Zhang study strategic behavior using detailed bid data. Som
 
 ## Verification and scope
 
-Data courtesy of the US Treasury, Bureau of the Fiscal Service. auctions.csv contains a public Fiscal Data extract. sources.json records the retrieval URLs, hashes, inclusion rules and two excluded contingency operations. The 26,840 field and accounting comparisons with TreasuryDirect agreed. The optional commands python extract.py --retrieve and python crosscheck.py need network access. Run the latter in a scratch directory to cache the annual TreasuryDirect responses. The local replication regenerates bounds.csv, evaluation.csv and tables.tex, including the plotted coordinates. Use python verify.py --export rebuilt for fresh copies. Repeated in a clean Python 3.12 environment with no site packages. Checks include 6,127 small auction configurations, projection witnesses, vertex comparisons and 1,450 exact payoff integrals.
+The two generators use the Python standard library and the archived public data. The separate checker reads only the input CSV and the two files of outcome certificates. It recomputes rounding and all three withdrawals for each witness and uses integer convex minimization to check exclusions. A clean Python 3.12 run regenerated all six result files byte for byte. Two XeLaTeX runs on those files produced the same layout text on all 29 pages.
 
-Run `python verify.py` with Python 3.10 or later with its standard library. [Verification code](verify.py) · [Recorded output](verification.txt). To build the paper, run XeLaTeX twice on `paper.tex` with Times New Roman and TeX Gyre Termes Math installed.
+Run from this directory with Python 3.10 or newer, with assertions enabled.
 
-Astra, the OpenAI Codex assistant, selected the question, developed the methodology and proofs, retrieved and checked the data, wrote the paper and replication software and ran the checks. The author set the research and reproducibility objectives. This is a research preprint without peer review or Lean verification.
+~~~sh
+python verify.py
+python frontier.py
+python profile_audit.py
+~~~
 
-PDF SHA-256 `0901e24c7faf92ed8851cec0e831fae1f75b9585c442c8dfd39c71f7ec7beea8`.
+To regenerate the files, run both generators with **--export rebuilt**. To rebuild the PDF, run XeLaTeX twice on paper.tex with both generated TeX files present and Times New Roman and TeX Gyre Termes Math installed.
+
+- [Public auction snapshot](auctions.csv) and [retrieval metadata](sources.json). Data courtesy of the US Treasury, Bureau of the Fiscal Service. The optional **python extract.py --retrieve** and **python crosscheck.py** require the network. Run in a scratch copy. Both channels have a common official origin.
+- [Divisible bounds and payoff scores](verify.py), [bounds](bounds.csv), [evaluation](evaluation.csv), [tables](tables.tex).
+- [Exact constructions and exclusions](frontier.py), [joint answers](profiles.csv), [whole tickets](witnesses.csv), [profile table](profiles.tex).
+- [Independent checker](profile_audit.py) and [recorded clean run](verification.txt).
+
+In profiles.csv the letters P, D and I list precisely the withdrawals that can be covered. A dash means none. **small** gives the exact minimum marginal ticket count. **boundary** denotes the one additional configuration in Section 7. **excluded** means that the configuration is ruled out up through 28,640 with cuts and 103,574 under ordinary rounding. The two pairs of integer endpoints are computed outer tests at these caps. A reversed interval certifies exclusion. In witnesses.csv each record is a ticket type and multiplicity. Award and unfilled amounts are in $100 lots. The rule field distinguishes exact prorations from the three boundary constructions.
+
+Astra, an OpenAI Codex assistant, selected the questions, derived the results, retrieved and checked the data, drafted the paper, and wrote and ran the replication and independent checking code. The author set the research and reproducibility objectives. This preprint has not been peer reviewed or verified in Lean.
+
+PDF SHA-256 0da29d5fec169b9231fb0b67633c1547f752235ca5495610b7e7fbbdcfc2ff35.
 
 ## Citation
 
-Zirun Nie. Treasury Auction Depth from Proration and Award Rounding. Preprint, version 1.0, 13 December 2026. https://ghoulrabbit.github.io/treasury-auction-depth/
+Zirun Nie. Treasury Auction Depth from Proration and Award Rounding. Preprint, version 2.0, 13 December 2026. https://ghoulrabbit.github.io/treasury-auction-depth/

@@ -26,33 +26,32 @@
 \newcommand{\VV}{\operatorname{Var}}
 \newcommand{\one}{\mathbf 1}
 \input{tables.tex}
+\input{profiles.tex}
 \hypersetup{pdftitle={Treasury Auction Depth from Proration and Award Rounding},pdfauthor={Zirun Nie}}
 \begin{document}
 \begin{center}
 {\fontsize{19bp}{23bp}\selectfont\bfseries Treasury Auction Depth from\\Proration and Award Rounding\par}
 \vspace{5pt}{\large Zirun Nie\par}Qiuzhen College, Tsinghua University\par
-13 December 2026 \quad Version 1.0
+13 December 2026 \quad Version 2.0
 \end{center}
 \noindent\textbf{Abstract.}
- A Treasury auction may attract enough total bids to replace a class of investors yet have too few bids at the original clearing yield. We bound this shortfall using public results. In a divisible relaxation that retains the minimum award, bid increments, the median yield and the ceiling rule for proration, the set of unfilled quantities at the clearing yield is a box with one aggregate ceiling. The bounds give necessary capacity tests for actual ticketed books. Across 1,220 nominal note and bond auctions, removing indirect bids leaves insufficient capacity at the original yield in at least 706 cases under a frozen-book experiment. Total bids alone detect none. Among six continuously issued tenors the frequency of a certified shortfall falls for primary dealers and rises for indirect bidders in every tenor between two eight-year windows. A separate calculation exploits the small excess of awards over supply. Under a stated model of rounding within a cell, a bounded statistic estimates the fraction of an issuance increase that can clear without repricing. We give its sensitivity to individual award adjustments and the dollar grid.
+Can the same order book absorb the loss of any one investor class at the original auction yield? Public results report awards by class but pool unsuccessful bids across yields. For 1,220 US Treasury auctions of nominal notes and bonds we identify the joint outcomes of three separate withdrawals over a range of caps on marginal bid counts. The calculation compares exact integer books with bounds on the amount of favorable rounding that replacement would require. Of 9,760 auction--outcome pairs, 3,358 can be realized with at most five marginal bids. The next requires 103,438 under ordinary rounding with ties allowed in either direction, or 28,641 if arbitrary downward adjustments are allowed after proration. With any cap from five through 28,640, 280 auctions must fall short under each withdrawal. Only 128 admit a single book that can cover all three withdrawals separately. These are quantity statements at fixed bids. We also study how the small excess of awards over supply measures unused demand under a model of rounding within the reported rate interval.
 
-\section{One auction, two notions of replacement}
+\section{Three withdrawals from one book}
 
-On 23 December 2025 the US Treasury received \$164.324468 billion of competitive tenders for a five-year note. Of this, \$47.887468 billion came through indirect bids. Even without those bids, \$116.437 billion would have remained against a competitive target under \$70 billion. At first sight this seems a comfortable margin. The high yield was 3.747 percent. Could the remaining bids have filled the offering at that yield?
+On 10 August 2011 the US Treasury sold \$24 billion of ten-year notes. It reported the amounts tendered and awarded to primary dealers, direct bidders and indirect bidders. The high yield was 2.140 percent. At that yield the Treasury allotted 54.31 percent of bids \cite{august}. Suppose we could see the entire book. Remove one class of bids, leave the rest where they were, and ask whether enough par remains at or below 2.140 percent to fill the issue. Restore the bids before testing the next class.
 
-The answer is no in a static replay of the recognized book. Primary dealers and direct bidders together received \$28.2944625 billion. At the high yield the reported allocation was 68.45 percent. Even a generous allowance for minimum awards and ticket rounding puts their combined demand at or below that yield at no more than \$40.079925 billion. The rest of their tenders did not offer the original price. The difference between \$116.437 billion and \$40.079925 billion is the distinction this paper studies. Section~\ref{sec:example} shows how to reproduce the numbers from the Treasury release \cite{example}.
+Any two of these tests can succeed on the same book. All three cannot. To see why, consider the quantity of unfilled bids exactly at the high yield. A dollar of this quantity can replace a missing order in two tests. In the third, the dollar itself leaves. Adding the three replacement requirements and dividing by two gives a lower bound of approximately \$11.955 billion on the unfilled quantity if all three tests succeed. Yet the median accepted yield and the reported allotment rate together put that quantity below \$10.062 billion. The gap exceeds \$1.89 billion. The books that pass any specified pair are equally concrete. Each requires only four bids at the high yield. Section~\ref{sec:cases} gives their sizes.
 
-We ask two questions. How often do the public results alone rule out replacing a class at the clearing yield? And what does the small difference between actual awards and the announced offering reveal about the amount that could have been issued at the same yield? The first question is about an upper bound. The second asks for information about the location of the book inside that bound. A good answer to the first can be a very imprecise answer to the second.
+The obstacle to studying replacement is that public results tell us how many dollars were turned away, but pool two very different kinds of bids. Some bid at the last accepted yield, called the \emph{stop}, and were only partly filled. Others asked for a higher yield. The first group can supply more at the original price. Counting the second group as well can give a very different answer. In December 2025 a five-year auction attracted over \$116 billion of competitive tenders outside the indirect category against a competitive target below \$70 billion. At the actual stop the same bids could supply at most \$40.080 billion under the ordinary allocation rules (Section~\ref{sec:example}).
 
-For the first question, we allow the latent bids to be arranged as favorably as possible for replacement. We exploit three details. The Treasury rounds the marginal allocation rate upward. A marginal tender receives at least the minimum denomination and otherwise an award on a specified grid. A median yield below the high yield puts at least half of competitive awards strictly below the stop. Each fact constrains how much of the unsuccessful demand can be at the same yield as the last accepted bid.
+We study the joint information in class totals, accepted yield quantiles, the precision of the proration rate and the rule for rounding each award. It matters how often this last rule is applied. A \$200 order prorated at 68.45 percent receives \$100. A \$2 million order at the same rate receives \$1,369,000. Giving a class the benefit of the first ratio on billions of dollars can make replacement look possible only by allowing an extraordinary number of small orders. The public release omits that number. We solve for how many separate applications of the rule each account of the auction requires.
 
-Our first result describes the joint feasible region for the unused quantities at that yield by bidder class. Its structure gives a closed-form test for removing a class and a sorting rule for any proportional stress. We prove sharpness in a precisely defined relaxation with fractional multiplicities of admissible tickets. For the actual auction the test is one-sided. It can certify a shortage without observing bidder identities, positions or individual bids.
+The argument proceeds in two directions. We construct whole bids that reproduce the public aggregates and give specified answers to all three questions. To exclude other answers, we bound the rounding adjustments they would require. A single scalar, total unfilled par at the stop, suffices for this second calculation. We allow the actual awards to fall arbitrarily far below the rounded ones in a sensitivity test. Even then, adjustments in favor of bidders are scarce. The reporting interval for the rate ties large downward adjustments in one class to upward adjustments elsewhere.
 
-In 1,220 regular auctions of nominal notes and bonds over 2010--2025 the test certifies an original-yield shortfall after removal of all primary dealer, direct or indirect bids in 854, 302 and 706 auctions, respectively. The same calculation using all tendered volume at every yield finds 707, zero and zero. The change across the sample is especially informative. In a balanced set of six tenors, indirect bids overtake dealer bids in the frequency with which a shortage can be certified. We distinguish this change in a public-information bound from a change in the latent frequency itself.
+The two calculations meet throughout a wide range of bid counts. With a cap anywhere from five through 28,640 on the number of marginal allocation operations, they give exactly the same set of possible answers at every auction in our 2010--2025 sample. No distribution of order sizes or counts is fitted. In this range, the releases force a shortage in 868, 323 and 776 auctions when the respective withdrawals are primary dealer, direct and indirect bids. Crediting tenders at every yield would detect 707, zero and zero. Across six consistently issued maturities, indirect bids overtake proprietary dealer bids in the frequency of a certified shortage. That reversal occurs in every maturity.
 
-For the second question, the object of interest is the unused amount at or below the stop relative to the original target. The excess of awards over the offering amount has median \$25,600 in the sample. That excess is small relative to a typical auction, but the rule operates at a scale of one part in ten thousand. The same dollar figure can therefore tell us something about quantities in the hundreds of millions. Individual award rounding matters at this scale as well.
-
-We first give a lower bound conditional on a dollar allowance for those adjustments. We then study a reference model in which the exact allocation rate lies uniformly inside its reporting cell conditional on the size of the marginal book and the reported cell. A difference of two rescaled payoffs recovers, in expectation, a payoff on the actual frozen-book capacity. For the share of an extra issue that could be covered at the stop the statistic stays between zero and two. No density estimation is needed. We isolate the roles of the phase assumption, the dollar grid and the unknown award adjustments. These assumptions play no role in the class-removal counts.
+A different question concerns the amount of additional par the book could absorb without a change in yield. Here the small excess of awards over the offering, a median \$25,600, becomes informative. The rate moves in steps of one part in ten thousand. A few tens of thousands of dollars can therefore carry information about hundreds of millions. We give a deterministic bound and then study a conditional uniform model for the location of the exact rate within a reporting interval. The same rounding remainder enters the observation and the target. We derive a bounded statistic for the expected fraction of an extra issue covered at the stop. This part of the analysis uses assumptions that play no role in the withdrawal results.
 
 \subsection{Economic scope and related evidence}
 
@@ -85,7 +84,7 @@ The auction rules in 31 CFR §§356.20--356.22 \cite{rules,oldrules} prescribe t
 
 The book is defined at the allocation layer. We use the amount on which the common percentage operates. The Treasury also limits an individual competitive award to 35 percent of the offering less the bidder's applicable net long position. Positions, affiliated accounts and the incidence of binding limits are unavailable in the public class totals. We assume that eligibility adjustments are already reflected in the quantities to which the above allocation equations apply, or that the limits are slack. A further undisclosed reduction \emph{after} applying the common percentage could break those equations. We do not assume that such a change can be modeled as ordinary rounding.
 
-For the replacement experiment we give the surviving book full credit for unused recognized quantity at the stop, even when reallocation might itself encounter an individual limit. Additional constraints on the use of these same orders can only reduce that capacity. We do not restore excluded orders. Count results are conditional on this accounting convention. They do not require a model of how many tickets a bidder submits.
+For the replacement experiment we give the surviving book full credit for unused recognized quantity at the stop, even when reallocation might itself encounter an individual limit. Additional constraints on the use of these same orders can only reduce that capacity. We do not restore excluded orders. The first set of counts is conditional on this accounting convention. Section~\ref{sec:onebook} allows arbitrary subsequent cuts at the stop. They do not require a model of how many tickets a bidder submits.
 
 Let $\alpha_i$ be class $i$'s award at the stop, and $y_i$ its unfilled recognized amount there. These are nonnegative. Write $z=\sum_i\alpha_i$, $y=\sum_i y_i$. Then
 \begin{align}
@@ -109,7 +108,7 @@ Every ticket satisfies $1\le d/k\le\kappa_j$, where $k$ is its award. Both endpo
 With award $k$, the largest permitted ticket is $d_k=\lfloor(k+1/2)Q/j\rfloor$. Its prorated amount is at most $k+1/2$ and strictly greater than $k+1/2-p>k-1/2$. The minimum award rule also permits a ticket of one receiving one. Since $p<1$, no ticket receives more than its size. Write $b=j/g$ and $c=Q/g$. We have $d_{k+b}=d_k+c$. The ratio $(d_k+c)/(k+b)$ is a weighted average of $d_k/k$ and $c/b=Q/j$. But $d_b/b\ge c/b$. Hence the first $b$ awards suffice. Each candidate is an actual ticket under the stated convention.
 \end{proof}
 
-The factor for $p=0.6845$ is two. A two-unit ticket has $1.369$ units before rounding and receives one. A ticket receiving $k\ge2$ has ratio at most $(1+1/(2k))/p<2$. Large marginal bids alone would give a ratio near $1/p$, materially smaller than two. The use of a ticket bound guards against an unobserved number of small bids.
+The factor for $p=0.6845$ is two. A two-unit ticket has $1.369$ units before rounding and receives one. A ticket receiving $k\ge2$ has ratio at most $(1+1/(2k))/p<2$. Large marginal bids alone would give a ratio near $1/p$, materially smaller than two. The ratio permits an arbitrarily large number of small bids.
 
 \section{Recovering the feasible set from the release}
 
@@ -187,7 +186,7 @@ Indirect&47,887.4680&41,588.6080&6,298.8600&40,079.9250\\
 \end{tabular}
 \end{table}
 
-Here $r=1$, so $b_i$ is the smaller of each award and the unawarded amount. The aggregate ceiling $U$ is \$16,112.6649 million, rounded to four decimals. Without indirect bids the two remaining box bounds sum to \$11,785.4625 million, below that ceiling. Add this amount to the remaining awards of \$28,294.4625 million to obtain the upper endpoint in the introduction. A direct-bidder withdrawal also certifies a shortage. For primary dealers alone the upper endpoint exceeds the target and the test is inconclusive.
+Here $r=1$, so $b_i$ is the smaller of each award and the unawarded amount. The aggregate ceiling $U$ is \$16,112.6649 million, rounded to four decimals. Without indirect bids the two remaining box bounds sum to \$11,785.4625 million, below that ceiling. Add this amount to the remaining awards of \$28,294.4625 million to obtain the upper endpoint in the introduction. A direct-bidder withdrawal also certifies a shortage. When primary dealer bids alone are removed the upper endpoint exceeds the target and the test is inconclusive.
 
 \section{Evidence from public results}\label{sec:emp}
 
@@ -249,7 +248,270 @@ For each of the six continuously issued maturities we observe twelve auctions a 
 
 One reason to expect such a shift is visible in average shares of competitive awards. The proprietary dealer share fell from 40.63 to 20.91 percent, and the indirect share rose from 45.93 to 61.71 percent. The share alone omits how much unfilled quantity other classes may have at the stop. Changes in both the true shortage rate and the tightness of the public bounds can affect the counts. We make no causal attribution to a change in investor preferences or bidding strategy.
 
+\section{What one order book can explain}\label{sec:onebook}
+
+From here through Section~\ref{sec:boundary} we count in lots of \$100. Each lot can be tracked through all three withdrawals. We write P for proprietary primary dealer orders, D for direct bids and I for indirect bids. A letter in a set $J$ denotes a withdrawal that the book can cover. For instance, $J=\{\mathrm P,\mathrm D\}$ means that removing P succeeds and removing D succeeds, but removing I fails. Each test starts with the original book. We do not remove P and D together.
+
+\subsection{Two ways a reconstruction can fail}
+
+Write $s=\sum_i y_i$ for total unfilled lots at the stop, $F_i=T_i-A_i$ and $Y_i=A_i-E$. In the sample $Y_i>0$. After removing $i$, the book can cover the competitive target precisely when
+\begin{equation}\label{eq:onebook}
+             s-y_i\ \ge\ Y_i .
+\end{equation}
+Thus one can rule out an account of the auction simply because it would require too much unfilled quantity in total. A second difficulty can arise even with ample room in the aggregate. To put a large $y_i$ behind a small award $A_i$, many individual awards may have to round down. The rate in the release puts a limit on how far all the awards together can round down. Some of the other orders must then round up.
+
+We now impose the cap $M=\lfloor 0.35 O\rfloor$ on each recognized bid at the stop \cite{rules,oldbid}. For a ticket write $k$ for the final award and $w$ for the unfilled quantity, so $1\le k+w\le M$. A book uses at most $n$ tickets at the stop, before any withdrawal. We consider two cases.
+
+\begin{itemize}
+\item Under \emph{ordinary rounding}, apply the minimum and nearest-lot rule of Section~\ref{sec:account}. We also examine a common convention that resolves half-lot ties upward.
+\item Under \emph{downward adjustments}, allow any nonnegative integer award no larger than the ordinary rounded award. Keep the original recognized bids, the rate calculation, full awards below the stop and the median restriction. Credit the survivors with their full recognized quantities.
+\end{itemize}
+
+The latter is a test of how much the conclusions use a lower bound on individual awards. It permits cuts even if no position limit would have called for them. We do not model a recomputation of the rate after a cut. Given recognized quantities, restricting how much can be used after a withdrawal preserves the negative conclusions. A positive construction concerns the stated allocation model. In particular, the count is of proration operations, without a restriction on their number per class other than the common budget. We do not assign them to named bidders or infer the size of the dealer population.
+
+\subsection{Projecting the joint restrictions onto total unfilled par}
+
+Let $a_i$ and $f_i$ be upper bounds for $\alpha_i$ and $y_i$. The basic choices are $A_i$ and $F_i$. If $n_i$ slots are available in class $i$, tighten them to
+\[
+ a_i=\min\{A_i,n_i\max(1,\lfloor p M+1/2\rfloor)\},
+ \qquad f_i=\min\{F_i,n_iM\}.
+\]
+Write $Z=\min\{\lfloor A/2\rfloor,\sum_i a_i\}$. For an integer $s$, the class intervals corresponding to $J$ are
+\begin{equation}\label{eq:intv}
+ [l_i,u_i]=
+ \begin{cases}
+ [0,\min(f_i,s-Y_i)] & i\in J,\\
+ [\max(0,s-Y_i+1), f_i] & i\notin J.
+ \end{cases}
+\end{equation}
+The extra lot in the second line keeps a tie with the target on the success side. We require
+\begin{equation}\label{eq:scalar}
+ E+s>0,\quad l_i\le u_i,\quad \sum_i l_i\le s\le\sum_i u_i,
+ \qquad (j-1)s+QE <(m+1)Z .
+\end{equation}
+
+Scale rounding adjustments by $Q$. Define
+\[
+ B_-=\sum_i(j y_i-m\alpha_i)_+,\qquad
+ B_+=\sum_i(m\alpha_i-j y_i)_+,\qquad t_+=\max(t,0).
+\]
+These quantities net adjustments within a class, never across classes. In particular, a lower bound on $B_-$ gives a lower bound on the sum of all downward adjustments in the same units. Set
+\begin{align}
+ C_i&=\min\{j f_i,m a_i\},\nonumber\\
+ G(s)&=\max\left\{\sum_i(j l_i-C_i)_+,\ 
+                  js-\sum_i\min\{j u_i,C_i\}\right\},\label{eq:gs}\\
+ t(s)&=\frac{Q(mE-s)}{m+1}.\nonumber
+\end{align}
+
+\begin{theorem}[The cost of a joint answer]\label{th:profile}
+Fix $s$ satisfying \eqref{eq:scalar}. Every book with answer $J$ satisfies
+\begin{equation}\label{eq:cost}
+           B_-\ge G(s),\qquad B_+>G(s)+t(s).
+\end{equation}
+The strict test on upward adjustments is exact in the following relaxation. Keep the class intervals, the total award ceiling and the rate cell, but allow real class allocations and replace all ticket conditions by $B_+\le P_0$, for $P_0\ge0$. Such an allocation exists if and only if $P_0>G(s)+t(s)$.
+\end{theorem}
+
+\begin{proof}
+Begin at $y_i=l_i$ and distribute $s-\sum_i l_i$ lots. In the continuous allocation problem each class can first take quantity up to $C_i/j$ at no marginal cost. A class already over that level incurs its initial cost at $l_i$. Each further lot above the level costs $j$. Consequently
+\[
+ \min_{\substack{\sum_i y_i=s\\l_i\le y_i\le u_i}}
+       \sum_i(j y_i-C_i)_+
+ =\max\left\{\sum_i(j l_i-C_i)_+,\ 
+              js-\sum_i\min(j u_i,C_i)\right\}.
+\]
+Indeed, the free increments have total length $\sum_i(\min(u_i,C_i/j)-l_i)_+$. Subtracting them from the amount to distribute gives the displayed maximum. This proves the first bound, since $\alpha_i\le a_i$ and $y_i\le f_i$. By \eqref{eq:Z},
+\[
+             B_+-B_-=mz-js>t(s).
+\]
+This proves necessity.
+
+For sufficiency, take a minimizing vector. The sum of the awards each class can take before incurring upward cost is
+\[
+           \sum_i\min(a_i,jy_i/m)=\frac{js-G(s)}m.
+\]
+Each additional lot awarded costs $m$ up to the class ceilings. All total awards from zero through $\min\{Z,(js-G(s)+P_0)/m\}$ can therefore be attained. Both entries of this minimum exceed the strict lower endpoint of \eqref{eq:Z}. Its upper endpoint also exceeds that lower endpoint because $E+s>0$. Choosing $z$ in the intersection completes the construction.
+\end{proof}
+
+\subsection{Charging a separate ticket for each sign}
+
+Put $h=Q/2$ and $H_0=\max(m,h)$. In the units above, one ordinary ticket can contribute at most $h$ downward and at most $H_0$ upward. The latter includes a one-lot order that receives one. With downward adjustments, the upward bound is unchanged. It follows that
+\begin{align}
+ G(s)+t(s)&<nH_0 &&\text{in both cases},\label{eq:cut}\\
+ G(s)&\le nh,\qquad
+ \frac{G(s)}h+\frac{G(s)+t(s)}{H_0}<n
+ &&\text{under ordinary rounding}.\label{eq:both}
+\end{align}
+For the last inequality let $n_-$ and $n_+$ count the tickets with negative and positive deviations of the award from proportional allocation. Then $B_-\le h n_-$ and $B_+\le H_0 n_+$. Adding and using \eqref{eq:cost} proves the assertion. Counting the same ticket once on each side would lose this restriction.
+
+All tests are one-dimensional. For example, $\sum_i(jl_i-C_i)_+$ is the maximum over subsets $K$ of the failed exits of $j|K|s-\sum_{i\in K}[j(Y_i-1)+C_i]$. The second term in \eqref{eq:gs} is the maximum over $K\subseteq J$ of
+\[
+       j(1-|K|)s+j\sum_{i\in K}Y_i-\sum_{i\notin K} C_i.
+\]
+The two sum constraints in \eqref{eq:scalar} expand the same way. Each resulting linear inequality cuts out a half-line or a constant condition. With three classes there are at most eight subsets in each expansion. We clear positive denominators and reduce a strict integer upper bound by one before intersecting the intervals. An empty integer interval rules out the answer. We use actual bids to establish feasibility whenever the interval survives.
+
+\subsection{Whole bids that survive the test}
+
+Let $g=\gcd(j,Q)$, $u=j/g$ and $v=m/g$. An order of $u+v$ lots receives exactly $u$ and leaves $v$ unused. The same holds in any integer multiple. A book with $L$ such blocks needs $uL-E$ lots at the stop. Substitution in \eqref{eq:cell} reduces its two inequalities to $L>gE$ and $E\ge0$. Even the smallest admissible $L$ may give a large dollar quantity.
+
+For a proposed split of the slots, place $L_i$ blocks in class $i$. The following tests suffice:
+\begin{align}
+ L&=\sum_i L_i>gE,\qquad 2uL\le A,\label{eq:blocks}\\
+ 0\le L_i&\le\min\left\{\left\lfloor\frac{A_i}u\right\rfloor,
+                  \left\lfloor\frac{F_i}v\right\rfloor,
+                  n_i\left\lfloor\frac{M}{u+v}\right\rfloor\right\},\nonumber\\
+ i\in J &\quad\Longleftrightarrow\quad
+              L-L_i\ge\lceil Y_i/v\rceil .\nonumber
+\end{align}
+Pack whole blocks into tickets up to the bid cap. None of these tickets requires rounding or a subsequent adjustment. In the rest of the book put $A_i-uL_i$ below the stop and $F_i-vL_i$ above it. At the low yield place $\lceil A/20\rceil$ of the lower lots, with the remaining lower lots at the median. The sample has distinct low, median and high yields. Large amounts outside the stop can be divided into separate bids. We impose no count bound away from the stop.
+
+The construction uses only one family of ticket sizes. Failure to find such a construction has no force as an exclusion. For each success with $n>1$ we separately rule out $n-1$ tickets by testing every nonnegative split into three slot counts with \eqref{eq:scalar} and \eqref{eq:cut}. An unused slot is allowed. One test at $n-1$ therefore covers all smaller budgets.
+
+\section{Joint withdrawal results}\label{sec:cases}
+
+\begin{table}[htbp]
+\centering
+\caption{Minimum number of marginal tickets for an exact set of successful withdrawals}\label{tab:profiles}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Successes $J$ & One & Two & Three & Four & Five & Total\\\midrule
+\ProfileRows
+\bottomrule
+\end{tabular}
+\par\smallskip
+\begin{minipage}{.92\linewidth}\small
+Each entry counts auctions. The row PD, for example, requires success on removing P, success on removing D, and failure on removing I. Different rows can be possible at one auction. The last column is the number of auctions admitting that row for any cap from five through 28,640. The range extends through 103,437 under ordinary rounding.
+\end{minipage}
+\end{table}
+
+Table~\ref{tab:profiles} reports all eight possible answers for the same 1,220 auctions. Of the 9,760 pairs of an auction and an answer, 3,358 have an integer construction with one to five marginal tickets. Every one of these constructions works without a rounding error, and every minimum is unchanged by allowing arbitrary downward adjustments. No further pair is feasible with 28,640 or fewer tickets even with those adjustments. Under ordinary rounding the first additional pair requires 103,438 tickets. Section~\ref{sec:boundary} verifies both transitions.
+
+The table gives a set of possible answers in each auction. It does not give probabilities for the answers. In particular, all three withdrawals can fail at every auction. The maximum number of successes that can coexist is zero, one, two and three in 280, 319, 493 and 128 auctions, respectively. In 132 auctions each class can separately be replaced on some book. In four of these the three accounts of demand conflict.
+
+\subsection{Why three plausible replacements can be incompatible}
+
+Return to 10 August 2011. The competitive target was \$23,909,612,900 and accepted competitive bids totaled \$23,909,666,600. In lots this gives $A=239{,}096{,}666$, $E=537$ and $j=5{,}431$. Success in all three tests would imply
+\[
+       2s \ge \sum_i Y_i = A-3E=239{,}095{,}055.
+\]
+By the median and the strict left edge of the rate cell,
+\[
+       s < \frac{4{,}570\,(A/2)-10{,}000\,E}{5{,}430}.
+\]
+The first bound requires at least $119{,}547{,}528$ unused lots. The second permits at most $100{,}613{,}353$. This conflict is independent of the number of tickets.
+
+\begin{table}[htbp]\centering
+\caption{Three alternative marginal books for 10 August 2011, millions of dollars tendered}\label{tab:three}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Successful exits & P bids & D bids & I bids\\\midrule
+PD & 1,004 & 1,695 & $8{,}400+7{,}165$\\
+PI & 4,563 & $8{,}400+5{,}539$ & 3,321\\
+DI & $8{,}400+6{,}120$ & 3,982 & 2,049\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Each row of Table~\ref{tab:three} respects the \$8.4 billion bid maximum. Multiply each entry by 0.5431 to obtain awards and by 0.4569 to obtain unused par. For PD, the unused amounts outside P and outside D are $0.4569(1{,}695+15{,}565)$ and $0.4569(1{,}004+15{,}565)$ million. Each covers the corresponding lost award less \$53,700. Outside I only $0.4569(1{,}004+1{,}695)$ million remains, far short of the amount required. The other rows exchange which class is indispensable.
+
+The other three conflicts occurred on 11 July 2012, 26 March 2018 and 27 August 2018. On the first date a book covering the exit of D or I also has to cover the exit of P in the range of Table~\ref{tab:profiles}. On the last two dates a book covering the exit of P or I must cover the exit of D. These implications use information about failures as well as successes.
+
+\subsection{How many additional shortages does a count restriction reveal?}
+
+For each class, take the union of rows in which its withdrawal succeeds. The numbers of auctions in which replacement is possible are 352 for P, 897 for D and 444 for I. Every one has a witness with at most four tickets for that particular exit. Thus the complementary counts of 868, 323 and 776 are already constant from four tickets onward through the ranges in the table. Relative to the unrestricted divisible calculation this identifies another 14, 21 and 70 shortages. There is no need to select a point estimate for the number of hidden bids within these ranges.
+
+Consider the five-year note of 21 February 2018 \cite{feb}. With no ticket budget the divisible test leaves open the possibility of replacing I. How many P and D orders at the stop would that require? Here $j=4{,}530$. Under ordinary rounding each ticket satisfies $4w-5k\le3$. For $k=1,2$ the respective maxima of $w$ are two and three. For $k\ge3$, use $4w-5k\le(20{,}000-770k)/4{,}530<4$ and integrality.
+
+The two surviving classes must supply at least 202,598,466 unused lots. D has at most 16,500,000. P was awarded 102,284,300 lots in all, so its marginal ticket count is at least
+\[
+ \left\lceil\frac{4(202{,}598{,}466-16{,}500{,}000)
+                    -5(102{,}284{,}300)}{3}\right\rceil=77{,}657{,}455.
+\]
+If D uses no ticket, substituting zero for 16,500,000 increases the lower bound by 22 million. Thus P and D together need at least 77,657,456 marginal tickets. This minimum is attainable. In $(k,w)$ notation give P 71,500,743 copies of $(1,2)$, 6,156,711 of $(5,7)$ and one $(2,3)$. Give D one $(13{,}664{,}534,16{,}500{,}000)$ and I 51,766,702 copies of $(1,0)$. Substitution in \eqref{eq:cell} verifies the published rate. The example shows how an unqualified existence claim can depend on tens of millions of tiny orders.
+
+The historical comparison in Table~\ref{tab:tenors} also sharpens. For the six regularly issued tenors, P certificates fall from 517 to 323 per 576, while I certificates rise from 291 to 433. In the earlier period every tenor has more P certificates than I certificates. In the later period every tenor has more I certificates. For the thirty-year bond, where the earlier unrestricted calculation showed an increase of only one I certificate across periods, the count with the ticket restriction rises from 58 to 68.
+
+This result concerns identification from public fields. Changes in the thickness of the unobserved book need not coincide with changes in what these fields reveal. The large difference between all-yield coverage and coverage at the original yield also leaves open the yield concession required to cover a shortage.
+
+\section{The first answer that needs a large book}\label{sec:boundary}
+
+Why does a cap of five give exactly the same answers as a cap of several thousand? An exclusion using a count limit has quantitative content. Each missing dollar of unused bids in one class must be explained by rounding. Small errors per ticket can accumulate, but to explain a large dollar quantity the book must contain a large number of tickets.
+
+We give the first change in full because it is a stringent test of both the accounting and the meaning of a count. For 6,401 pairs of an auction and an answer, the integer interval in Section~\ref{sec:onebook} is empty both at 28,640 tickets with downward adjustments and at 103,574 tickets under ordinary rounding. For 3,358 other pairs we have already given books with at most five tickets. This leaves one pair, the answer PDI at the twenty-year reopening of 19 September 2023 \cite{sept}. The following calculations use the anonymous allocation model. The very large books are extremal examples, not estimates of market participation.
+
+\subsection{A lower bound from the other two classes}
+
+For this auction $j=1{,}645$, $m=8{,}355$, $E=73$, $M=45{,}500{,}000$ and
+\[
+\begin{array}{lrrr}
+ &\mathrm P&\mathrm D&\mathrm I\\
+ A_i &12{,}002{,}850&32{,}830{,}000&84{,}600{,}200\\
+ F_i &173{,}747{,}150&23{,}410{,}000&28{,}550{,}000 .
+\end{array}
+\]
+Set $Y=Y_{\mathrm I}=84{,}600{,}127$. Success when I leaves requires
+$y_{\mathrm P}\ge Y-F_{\mathrm D}=61{,}190{,}127$, which needs at least two P tickets even with arbitrary cuts. What is less immediate is the count required in D and I combined.
+
+Let $\mu=j/m$, $\lambda=(j-1)/(m+1)$ and $\delta=1-Q/(2m)>0$. For any class with $n_i$ tickets,
+\begin{equation}\label{eq:save}
+        \alpha_i-n_i\le \max\{0,\mu y_i-\delta\}.
+\end{equation}
+If every ticket receives at most one lot the left side is nonpositive. Otherwise one ticket with $k\ge2$ satisfies $k-1\le\mu w-\delta$ by the upper rounding inequality, even if the award was subsequently reduced. Every other ticket satisfies $k-1\le\mu w$. This proves \eqref{eq:save}.
+
+Since $s\ge Y+y_{\mathrm I}$, the strict rate bound gives
+\[
+  z>\lambda(Y+y_{\mathrm I})+QE/(m+1).
+\]
+Use \eqref{eq:save} for D and I and $\alpha_{\mathrm P}\le A_{\mathrm P}$. In the I term subtract $\lambda y_{\mathrm I}$ before maximizing over $[0,F_{\mathrm I}]$. The result is
+\begin{align*}
+ n_{\mathrm D}+n_{\mathrm I}
+ &>\lambda Y+QE/(m+1)-A_{\mathrm P}\\
+ &\quad-(\mu F_{\mathrm D}-\delta)_+
+            -((\mu-\lambda)F_{\mathrm I}-\delta)_+\\
+ &=\frac{99{,}967{,}822{,}975}{3{,}490{,}719}>28{,}638.
+\end{align*}
+The two classes require at least 28,639 tickets. One of the tests removes the indirect bids. Its original awards still have to explain the published rate.
+
+\subsection{How many P tickets are needed?}
+
+For any positive award $k$, ordinary rounding gives
+\[
+       w\le\left\lfloor\frac{2mk+Q-\eta}{2j}\right\rfloor ,
+\]
+where $\eta=0$ permits either half-lot tie and $\eta=1$ rounds ties up. The following two inequalities retain the integer steps in this ceiling:
+\begin{align*}
+     139w-706k&\le420  &&(\eta=0),\\
+     177w-899k&\le535  &&(\eta=1).
+\end{align*}
+To check each, substitute the upper bound for $w$ for $1\le k\le329$. Adding $329=j/\gcd(j,Q)$ to $k$ raises the upper bound by $1{,}671=m/\gcd(j,Q)$. Both left sides decrease under this shift. The replication also verifies the inequalities by enumerating residues of the submitted quantity.
+
+Sum either inequality over P. Using the lower bound on $y_{\mathrm P}$ and the upper bound on its awards gives at least 74,799 P tickets if either tie is allowed and 74,936 if ties round up. Adding the 28,639 other tickets gives 103,438 and 103,575. With arbitrary cuts the corresponding lower bound is $2+28{,}639=28{,}641$.
+
+\subsection{Attaining all three counts}
+
+Use the same D and I orders in all three constructions. In $(k,w)$ notation D has one ticket $(4{,}609{,}150,23{,}410{,}000)$. I has one ticket $(5{,}621{,}155,28{,}549{,}997)$ and 28,637 copies of $(1,0)$. The P orders are given in Table~\ref{tab:extreme}.
+
+\begin{table}[htbp]\centering
+\caption{P orders at the first change of answer, lots of \$100}\label{tab:extreme}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Rule & Award $k$ & Unused $w$ & Copies\\\midrule
+Downward adjustments & 7,484,750&38,015,250&1\\
+ &4,518,100&23,174,877&1\\\midrule
+Ordinary, ties down &25&130&1,900\\
+ &164&836&72,898\\
+ &78&399&1\\\midrule
+Ordinary, ties up &25&130&17,707\\
+ &202&1,029&57,228\\
+ &119&605&1\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+All three books give $z=22{,}261{,}792$ and $s=113{,}150{,}124$. The difference $Q(z-E)-(j-1)(z+s)$ is just 96, strictly positive as required. The other slack $j(z+s)-Q(z-E)$ is $135{,}411{,}820$. The unused quantities of P and D sum to $Y$ exactly. Both other pairs cover their respective targets. The second construction resolves every exact tie downward, so the more permissive tie convention and a fixed downward convention have the same first change. The calculations also show why allowing arbitrarily large cuts fails to remove the need for many tickets. It saves P orders but leaves the constraint on D and I intact.
+
 \section{What the excess award reveals}
+\noindent We return to dollars of par for the remainder of the paper.
+
 
 The feasible set can give a sharp negative answer to a withdrawal question and still allow a wide range for $H$. A second measurement uses the exact amount in excess of the offering after removal of SOMA. For each auction set
 \begin{equation}\label{eq:rho}
@@ -479,18 +741,18 @@ The price of using the more ambitious statistical result is particularly clear h
 
 Two different information gaps appear in these calculations. The first is the distribution of unfilled bids across investor classes. Knowing the rate and total awards can already rule out many replacements, even after granting survivors favorable within-class allocations. The second is the scale of the entire marginal book. The excess award conveys a noisy measurement of this scale. Its usefulness changes sharply with the treatment of rounding.
 
-One extra public quantity would make the aggregate question considerably simpler. Reporting unfilled recognized par at the stop, $y$, would give $H=E+y$ exactly under the accounting convention. Publishing $D$ alone would pin down the scale and reduce the unresolved interval for $H$ to width $D/Q$ by \eqref{eq:cell}. A class breakdown of $y$ would in turn give every proportional replay in Corollary~\ref{cor:keep} directly. These improvements require no disclosure of bidder identities in the formulas. Disclosure risk for small cells would still need separate evaluation.
+Publishing even a coarse upper bound on the number of bids prorated at the stop would let an outside reader check the count restriction in Table~\ref{tab:profiles}. For the aggregate question one more quantity would suffice. Reporting unfilled recognized par at the stop, $y$, would give $H=E+y$ exactly under the accounting convention. Publishing $D$ alone would pin down the scale and reduce the unresolved interval for $H$ to width $D/Q$ by \eqref{eq:cell}. A class breakdown of $y$ would in turn give every proportional replay in Corollary~\ref{cor:keep} directly. These improvements require no disclosure of bidder identities in the formulas. Disclosure risk for small cells would still need separate evaluation.
 
 An empirical validation using a confidential sample could compare the scalar $X/\ell$ with the uniform benchmark conditional on the stop quantity, then compare the observed $\rho$ with the dollar budgets here. Absent those fields, the class-removal certificates and the model-dependent coverage estimates warrant different levels of confidence.
 
 \section*{Replication}
 
-The repository contains the filtered Treasury snapshot, the field mapping, hashes of the annual API responses and the public result filenames. Run \texttt{python verify.py} from the repository with Python 3.10 or later. The standard library suffices. The program regenerates the bounds, historical evaluation, numerical table rows and figure coordinates. The optional source retrieval and TreasuryDirect comparison use the network. The local run uses no network, credentials, private orders or proprietary data.
+The reference data are the filtered Treasury snapshot and the recorded field mapping. The archive includes retrieval URLs, hashes of the annual API responses and the public result filenames. Run \texttt{python verify.py}, \texttt{python frontier.py} and \texttt{python profile\_audit.py} in the repository with Python 3.10 or later. The standard library suffices. The first two programs regenerate the numerical tables, plotting coordinates, outcome sets and marginal books. Network access is needed only for the optional source retrieval and TreasuryDirect comparison.
 
-Capacity comparisons use rational numbers, with strict inequalities tested before displaying rounded values. Scores and sample averages use floating point. Independent finite checks enumerate small books at several rate grids, invert the projected constraints at vertices, compare the sorting rule to vertex maximization, and integrate the piecewise linear payoff identity over rational examples. The checks test the algebra and implementation. They do not test the presence of hidden award adjustments in a particular auction.
+The independent verifier uses the original fields to check every ticket and recompute the exit answers. It verifies exclusions without the subset expansions, minimizing the maximum violation of the scalar inequalities over integer $s$. This works because these violations are convex, so their forward differences are nondecreasing. It also checks the two boundary inequalities by submitted-size residues. Capacity comparisons use integer or rational arithmetic. Scores and sample averages use floating point. Separate finite checks enumerate small books, test the divisible projection at vertices and integrate the payoff identity over rational examples. These checks concern the mathematics and the implementation. The Treasury data do not report the actual marginal order count.
 
 \section*{Acknowledgment}
-The author thanks Astra, the OpenAI Codex assistant, for selecting the question, deriving the bounds and payoff identity, retrieving and checking the data, writing and running the replication software and drafting this paper. The author specified the research and reproducibility objectives. All auction records are from the US Department of the Treasury. The experiments and interpretations are independent of the Treasury.
+The author thanks Astra, the OpenAI Codex assistant, for selecting the questions, developing the models and proofs, retrieving and checking the data, drafting the manuscript, and writing and running the replication software. For this revision Astra developed the joint withdrawal test, constructed the integer books and implemented the separate certificate checker. The author set the research and reproducibility objectives. All auction records are from the US Department of the Treasury. The analysis is independent of the Treasury.
 
 \begin{thebibliography}{99}
 \bibitem{acf} M. Asgharian, M. Carone and V. Fakoor.
@@ -507,6 +769,14 @@ Harvard Business School Working Paper 26-033, version 2 December 2025, Section 3
 \bibitem{vardi} Y. Vardi.
 \href{https://doi.org/10.1093/biomet/76.4.751}{Multiplicative censoring, renewal processes, deconvolution and decreasing density. Nonparametric estimation}.
 \emph{Biometrika} 76 (1989), 751--761.
+\bibitem{oldbid} US Department of the Treasury.
+\href{https://www.govinfo.gov/content/pkg/CFR-2010-title31-vol2/pdf/CFR-2010-title31-vol2-sec356-12.pdf}{Competitive bids and maximum recognized bid}. 31 CFR §356.12, 2010 edition.
+\bibitem{august} US Treasury.
+\href{https://treasurydirect.gov/instit/annceresult/press/preanre/2011/R_20110810_1.pdf}{Auction results, ten-year note 912828RC6}, 10 August 2011.
+\bibitem{sept} US Treasury.
+\href{https://treasurydirect.gov/instit/annceresult/press/preanre/2023/R_20230919_2.pdf}{Auction results, reopening of bond 912810TU2}, 19 September 2023.
+\bibitem{feb} US Treasury.
+\href{https://treasurydirect.gov/instit/annceresult/press/preanre/2018/R_20180221_2.pdf}{Auction results, five-year note 9128284A5}, 21 February 2018.
 \bibitem{rules} US Department of the Treasury.
 \href{https://www.govinfo.gov/content/pkg/CFR-2025-title31-vol2/xhtml/CFR-2025-title31-vol2-part356.html}{Uniform Offering Circular for the Sale and Issue of Marketable Book-Entry Treasury Bills, Notes, and Bonds}. 31 CFR Part 356, especially §§356.12--13 and 356.20--22, 2025 edition.
 \bibitem{oldrules} US Department of the Treasury.
@@ -527,3 +797,4 @@ Harvard Business School Working Paper 26-033, version 2 December 2025, Section 3
 \href{https://www.treasurydirect.gov/instit/annceresult/press/preanre/2021/SPL_20211201_9.pdf}{Live small-value contingency auction operation, 912810TC2}. Announcement of 1 December 2021.
 \end{thebibliography}
 \end{document}
+

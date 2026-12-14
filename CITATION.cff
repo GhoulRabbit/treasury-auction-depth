@@ -5,7 +5,7 @@ title: "Treasury Auction Depth from Proration and Award Rounding"
 authors:
   - family-names: Nie
     given-names: Zirun
-version: "1.0"
+version: "2.0"
 date-released: "2026-12-13"
 url: "https://ghoulrabbit.github.io/treasury-auction-depth/"
 repository-code: "https://github.com/GhoulRabbit/treasury-auction-depth"

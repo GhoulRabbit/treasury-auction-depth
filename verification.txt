@@ -1,3 +1,123 @@
+Version 2.0. Clean offline reproduction
+UTC 2026-12-13T14:07:57.286966+00:00
+Python 3.12.14 standard library only. Disabled site loading and bytecode writes.
+The temporary directory initially held only the listed sources and input data.
+First public version f200008d283a752146fff3a5bc36a9d681759605  2026-12-12T21:29:00Z
+First public PDF 0901e24c7faf92ed8851cec0e831fae1f75b9585c442c8dfd39c71f7ec7beea8
+
+c89cb1a84be3bf2d9019bb372c9166cf35d1cb69397fa0da673b30eb13c010f9  sources.json
+024bd6874e9edf01a858f0a0ec3bfdf24a536a072362cff8c73f2fa5b117c70b  auctions.csv
+45aa550543ac702ace46947fbfa305270205fe24353c0c614ac912312f57df17  verify.py
+f711a87102bf9ee89f576a09593cc4e5873bc5af5c097b27e1a982c304eba1f2  frontier.py
+9c7748ca39e3fc6e9a31259ca6fccfbe62b9877be14cfed20880901d4a25d616  profile_audit.py
+
+python -E -S -B -X utf8 verify.py --export new
+Source SHA-256 024bd6874e9edf01a858f0a0ec3bfdf24a536a072362cff8c73f2fa5b117c70b
+Screen {'contingency': 2, 'floating_rate': 146, 'inflation_linked': 190, 'input': 5439, 'kept': 1220, 'other': 3881}
+Tenors {2: 192, 3: 192, 5: 192, 7: 192, 10: 192, 20: 68, 30: 192}
+Dates 2010-01-12 2025-12-24 min,max j 26 9989
+Excess dollars min median max zeros 0 25600.0 560800 4
+Guaranteed same-yield shortfall counts by information set {'Tendered': [707, 0, 0], 'Lots only': [791, 153, 618], 'Lots and median': [807, 198, 624], 'Rate and lots': [805, 198, 640], 'Rate and median': [851, 296, 640], 'All restrictions': [854, 302, 706]}
+Six-tenor average competitive award shares
+2010--17 [40.6334, 13.4338, 45.9328]
+2018--25 [20.9129, 17.3759, 61.7112]
+Post-minus-pre counts [(2, [-31, -8, 10]), (3, [-19, 19, 19]), (5, [-38, 16, 29]), (7, [-35, 2, 16]), (10, [-28, 6, 21]), (30, [-35, -10, 1])]
+Dollars offered 40089000000000
+At exact boundary [0, 0, 0] median guaranteed gap among strict cases, % offered [16.5483, 9.4409, 36.3997]
+Proportional removal fractions {Fraction(1, 4): [165, 96, 260], Fraction(1, 2): [298, 180, 468], Fraction(3, 4): [455, 237, 608], Fraction(1, 1): [854, 302, 706]}
+Examples [('2012-07-11', 5168, 540200, '2', [27867985582.349525, 21277945582.349525, 22291001582.349525], 9816961582.349525, 0.46750008487378697), ('2025-12-23', 6845, 40700, '2', [75616468000.0, 60238393000.0, 40079925000.0], 16112664852.27937, 0.23018150788970526)]
+GROUP, n, mean excess dollars, mean offering in $bn, mean D in $m, mean D/O %, H/O %, cap1 %, naive H/O cap1 % floor and upper
+All 1220 46083.1967 32.8598 921.6639 2.8792 1.3906 67.5883 0.0144 99.2407
+Six 1152 47799.9132 33.8056 955.9983 2.927 1.4114 67.7979 0.0146 99.2623
+2010--17 576 50198.2639 26.6632 1003.9653 3.648 1.8099 73.3774 0.0182 99.0815
+2018--25 576 45401.5625 40.9479 908.0312 2.2059 1.0128 62.2183 0.011 99.4432
+2-year 192 85723.4375 41.3125 1714.4688 4.6279 2.3003 78.8118 0.0231 99.0504
+3-year 192 62959.375 37.8854 1259.1875 3.5289 1.6118 77.1477 0.0176 99.2993
+5-year 192 51718.2292 43.7917 1034.3646 2.551 1.3353 73.612 0.0128 99.7426
+7-year 192 32732.8125 35.1719 654.6562 1.9622 0.9168 53.4065 0.0098 99.5863
+10-year 192 39154.6875 27.5573 783.0938 3.087 1.4767 67.9553 0.0154 99.1159
+20-year 68 17000.0 16.8382 340.0 2.0693 1.039 64.0378 0.0103 98.8749
+30-year 192 14510.9375 17.1146 290.2188 1.8048 0.8271 55.8539 0.009 98.7795
+Additional supply (%); mean fraction covered (%), all, early, late, bounds conditional on B=1000, max feasible
+0.1 94.4231 95.6588 93.577 82.1574 99.9425
+0.25 89.1158 90.7842 87.989 70.5815 99.846
+0.5 80.0816 83.1314 77.9397 58.319 99.7014
+1.0 67.5883 73.3774 62.2183 43.3407 99.2407
+2.0 49.4612 56.4903 42.8734 28.0208 98.1812
+5.0 25.6026 31.8933 19.8812 13.1118 95.1934
+10.0 13.7842 17.8407 10.1284 6.7573 90.641
+Sensitivity B; mean floor coverage, score envelopes at 1%, grid discrepancy cap, mean headroom sensitivity lower and upper %
+0 44.5764 67.5883 67.5883 2.0964 1.3906 1.3906 263 16
+100 44.4492 67.3339 67.8447 2.5208 1.387 1.3943 263 16
+500 43.949 66.1004 69.2779 4.1395 1.3727 1.4088 258 16
+1000 43.3407 64.8283 70.8822 5.6485 1.3553 1.4271 254 15
+2500 41.5986 60.8953 75.5648 10.4028 1.3051 1.4817 243 13
+5000 38.948 55.3667 83.0042 16.9744 1.2279 1.5729 227 13
+10000 34.3121 46.9446 96.7921 27.7727 1.092 1.7551 198 13
+Floor vs upper at B=0 0 adjusted floor violations 0
+Terminal digits j, excess $100 [112, 112, 105, 123, 109, 123, 141, 137, 126, 132] [122, 132, 129, 115, 124, 100, 126, 111, 138, 123]
+Diagnostic for a coarsened reporting grid; stress relative to tie volume
+10 0.48746 0.27533 0.92462 -0.29843 -1.63538 -1.86523
+50 0.49454 0.66984 -1.63861 -1.17509 -1.36359 -1.47623
+100 0.48989 -0.32193 -1.08082 -0.83216 -0.6234 -1.37599
+500 0.4906 -0.47107 -2.13411 -0.45438 -0.56524 -0.77743
+Prediction improvements (x 1000): comparator tenor-only. B=1000 sensitivity. Years with positive averages.
+0.005 spread 2.06 -1.231 5.432 6 83.337 82.695 years 1.28 0.49 5.01 -2.1 3.17 7.6 3.1 -2.08
+0.005 cover -2.373 -5.557 1.203 2 83.951 74.355 years 5.83 -12.76 -3.81 -3.4 -3.42 -2.2 2.99 -2.21
+0.005 m 10.526 -2.593 22.67 5 72.607 94.616 years -4.22 60.06 1.79 7.77 -6.05 24.16 -14.77 15.46
+0.01 spread -1.223 -3.357 0.998 3 71.854 74.233 years 1.92 4.77 -0.52 -4.15 -8.29 -0.48 0.4 -3.43
+0.01 cover 0.962 -1.954 3.399 4 73.129 63.617 years 12.01 -8.48 -2.37 -1.77 3.45 9.21 0.73 -5.09
+0.01 m 13.788 6.098 24.031 6 60.105 87.253 years -14.55 50.38 -0.1 10.37 7.2 20.46 7.55 29.0
+0.02 spread 1.682 0.296 2.944 4 57.132 55.349 years -3.93 -0.35 3.89 -5.19 -5.32 13.56 6.93 3.87
+0.02 cover 7.88 5.671 9.774 7 53.568 48.22 years -0.28 5.67 7.0 0.99 1.17 26.14 11.74 10.6
+0.02 m 16.01 11.355 22.402 7 39.911 74.011 years 33.63 34.64 17.67 0.24 -4.01 25.36 14.33 6.21
+
+python -E -S -B -X utf8 frontier.py --export new
+Source SHA-256 024bd6874e9edf01a858f0a0ec3bfdf24a536a072362cff8c73f2fa5b117c70b
+Screen {'contingency': 2, 'floating_rate': 146, 'inflation_linked': 190, 'input': 5439, 'kept': 1220, 'other': 3881}
+Tenors {2: 192, 3: 192, 5: 192, 7: 192, 10: 192, 20: 68, 30: 192}
+Dates 2010-01-12 2025-12-24 min,max j 26 9989
+Excess dollars min median max zeros 0 25600.0 560800 4
+Pivot D+I count strictly greater than 99967822975/3490719 = 28638.17539452474
+First additional profile ('2023-09-19', '912810TU2') cuts 28641 tickets. Cell slack 96 135411820
+First additional profile ('2023-09-19', '912810TU2') either 103438 tickets. Cell slack 96 135411820
+First additional profile ('2023-09-19', '912810TU2') up 103575 tickets. Cell slack 96 135411820
+Profiles 9760 Counter({'excluded': 6401, 'small': 3358, 'boundary': 1})
+Joint maximum [(0, 280), (1, 319), (2, 493), (3, 128)]
+Incompatible single exits [('2011-08-10', '912828RC6', 10, ['-', 'P', 'D', 'I', 'PD', 'PI', 'DI']), ('2012-07-11', '912828SV3', 10, ['-', 'P', 'PD', 'PI']), ('2018-03-26', '9128284C1', 2, ['-', 'D', 'PD', 'DI']), ('2018-08-27', '9128284Y3', 2, ['-', 'D', 'PD', 'DI'])]
+Added single-exit certificates 105 Counter({2: 70, 1: 21, 0: 14})
+Marginal counts by minimum tickets. 0 = excluded in plateau
+P [(0, 868), (1, 156), (2, 172), (3, 23), (4, 1)]
+D [(0, 323), (1, 665), (2, 223), (3, 9)]
+I [(0, 776), (1, 19), (2, 259), (3, 152), (4, 14)]
+Paired tenors, in the order P, D, I, first then second window
+2 [77, 34, 45, 46, 28, 65]
+3 [84, 13, 43, 62, 32, 70]
+5 [91, 11, 42, 53, 27, 78]
+7 [88, 23, 58, 51, 26, 75]
+10 [85, 20, 45, 57, 28, 77]
+30 [92, 28, 58, 54, 27, 68]
+Six tenors [517, 129, 291, 323, 168, 433]
+Joint profile - [1219, 1, 0, 0, 0] 1220
+Joint profile P [141, 142, 9, 0, 0] 292
+Joint profile D [656, 216, 7, 0, 0] 879
+Joint profile I [14, 58, 9, 0, 0] 81
+Joint profile PD [55, 151, 91, 5, 0] 302
+Joint profile PI [0, 4, 6, 5, 0] 15
+Joint profile DI [15, 262, 148, 16, 0] 441
+Joint profile PDI [0, 1, 63, 55, 9] 128
+profiles.csv d36f2155e4f0141cd5c5d485d84198b98f283f46ab10254ed7991e3e385d1098
+witnesses.csv 3095b17fd2ee50b3fd147cfb8994f36eb739718bd4e17087f412585ff7d5d9e6
+profiles.tex 0a34814102d25e4a6d4c5b34a3f694e1227bd21623cf71450be8ec9c7bca92a8
+
+python -E -S -B -X utf8 profile_audit.py
+Additional February 2018 book verified. Minimum among survivors 77,657,456.
+Independent check with integer convex minimization {'small books': 3358, 'smaller-slot exclusions': 7548, 'large-budget exclusions': 12802, 'boundary books': 3}
+Maximum number of separately coverable exits on one book [(0, 280), (1, 319), (2, 493), (3, 128)]
+Shortfalls, P/D/I [868, 323, 776]
+All 9,760 profile certificates verified.
+
+python -E -S -B -X utf8 verify.py
 Source SHA-256 024bd6874e9edf01a858f0a0ec3bfdf24a536a072362cff8c73f2fa5b117c70b
 Screen {'contingency': 2, 'floating_rate': 146, 'inflation_linked': 190, 'input': 5439, 'kept': 1220, 'other': 3881}
 Tenors {2: 192, 3: 192, 5: 192, 7: 192, 10: 192, 20: 68, 30: 192}
@@ -62,3 +182,54 @@ evaluation.csv exact text match f1dacb26b23275ac1bedcded0cedaf4112e7780adf3b2cc7
 tables.tex exact text match 141a2f6456d6544139239b0cb68ec8a4cbb927ff6a0e312c08148f9c0eec8569
 Rate grids, discrete microbooks, inverse witnesses, support comparisons, exact score integrals 464 6127 164 1408 1450
 All checks passed. The phase law and rounding budget are sensitivity assumptions.
+
+python -E -S -B -X utf8 frontier.py
+Source SHA-256 024bd6874e9edf01a858f0a0ec3bfdf24a536a072362cff8c73f2fa5b117c70b
+Screen {'contingency': 2, 'floating_rate': 146, 'inflation_linked': 190, 'input': 5439, 'kept': 1220, 'other': 3881}
+Tenors {2: 192, 3: 192, 5: 192, 7: 192, 10: 192, 20: 68, 30: 192}
+Dates 2010-01-12 2025-12-24 min,max j 26 9989
+Excess dollars min median max zeros 0 25600.0 560800 4
+Pivot D+I count strictly greater than 99967822975/3490719 = 28638.17539452474
+First additional profile ('2023-09-19', '912810TU2') cuts 28641 tickets. Cell slack 96 135411820
+First additional profile ('2023-09-19', '912810TU2') either 103438 tickets. Cell slack 96 135411820
+First additional profile ('2023-09-19', '912810TU2') up 103575 tickets. Cell slack 96 135411820
+Profiles 9760 Counter({'excluded': 6401, 'small': 3358, 'boundary': 1})
+Joint maximum [(0, 280), (1, 319), (2, 493), (3, 128)]
+Incompatible single exits [('2011-08-10', '912828RC6', 10, ['-', 'P', 'D', 'I', 'PD', 'PI', 'DI']), ('2012-07-11', '912828SV3', 10, ['-', 'P', 'PD', 'PI']), ('2018-03-26', '9128284C1', 2, ['-', 'D', 'PD', 'DI']), ('2018-08-27', '9128284Y3', 2, ['-', 'D', 'PD', 'DI'])]
+Added single-exit certificates 105 Counter({2: 70, 1: 21, 0: 14})
+Marginal counts by minimum tickets. 0 = excluded in plateau
+P [(0, 868), (1, 156), (2, 172), (3, 23), (4, 1)]
+D [(0, 323), (1, 665), (2, 223), (3, 9)]
+I [(0, 776), (1, 19), (2, 259), (3, 152), (4, 14)]
+Paired tenors, in the order P, D, I, first then second window
+2 [77, 34, 45, 46, 28, 65]
+3 [84, 13, 43, 62, 32, 70]
+5 [91, 11, 42, 53, 27, 78]
+7 [88, 23, 58, 51, 26, 75]
+10 [85, 20, 45, 57, 28, 77]
+30 [92, 28, 58, 54, 27, 68]
+Six tenors [517, 129, 291, 323, 168, 433]
+Joint profile - [1219, 1, 0, 0, 0] 1220
+Joint profile P [141, 142, 9, 0, 0] 292
+Joint profile D [656, 216, 7, 0, 0] 879
+Joint profile I [14, 58, 9, 0, 0] 81
+Joint profile PD [55, 151, 91, 5, 0] 302
+Joint profile PI [0, 4, 6, 5, 0] 15
+Joint profile DI [15, 262, 148, 16, 0] 441
+Joint profile PDI [0, 1, 63, 55, 9] 128
+profiles.csv d36f2155e4f0141cd5c5d485d84198b98f283f46ab10254ed7991e3e385d1098
+witnesses.csv 3095b17fd2ee50b3fd147cfb8994f36eb739718bd4e17087f412585ff7d5d9e6
+profiles.tex 0a34814102d25e4a6d4c5b34a3f694e1227bd21623cf71450be8ec9c7bca92a8
+
+Byte matches in the independent directory
+141a2f6456d6544139239b0cb68ec8a4cbb927ff6a0e312c08148f9c0eec8569  tables.tex
+ffcaee838625c6d4af87f36bdc5578aa5e3d608af68e345830b1410a4d952652  bounds.csv
+f1dacb26b23275ac1bedcded0cedaf4112e7780adf3b2cc7c047e8f670cd915e  evaluation.csv
+0a34814102d25e4a6d4c5b34a3f694e1227bd21623cf71450be8ec9c7bca92a8  profiles.tex
+d36f2155e4f0141cd5c5d485d84198b98f283f46ab10254ed7991e3e385d1098  profiles.csv
+3095b17fd2ee50b3fd147cfb8994f36eb739718bd4e17087f412585ff7d5d9e6  witnesses.csv
+
+Two XeLaTeX passes on regenerated inputs. Layout text matches for all 29 pages.
+Exact Unicode text hash (pdftotext -layout) 1807cba0069c1a85457d82feaf91f29a2f6aac62eb88efde0d48e285679e73f4
+85ef772a9f8c4c74a0677dce53453d55eac843ab5a370559c93c355c68ba65c3  paper.tex
+0da29d5fec169b9231fb0b67633c1547f752235ca5495610b7e7fbbdcfc2ff35  paper.pdf
