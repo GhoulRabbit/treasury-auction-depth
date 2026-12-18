@@ -1,15 +1,11 @@
 \documentclass[12pt,a4paper]{article}
-\usepackage[hmargin=25mm,vmargin=24mm]{geometry}
+\usepackage[hmargin=27mm,top=23mm,bottom=25mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,booktabs,fontspec,unicode-math}
 \usepackage{microtype}
 \usepackage[hidelinks,unicode]{hyperref}
 \setmainfont{Times New Roman}
 \setmathfont{texgyretermes-math.otf}
-\setlength{\parskip}{6bp}
-\setlength{\parindent}{1.15em}
 \setlength{\emergencystretch}{2em}
-\raggedbottom
-\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
@@ -19,8 +15,6 @@
 \newtheorem{remark}[theorem]{Remark}
 \usepackage{pgfplots}
 \pgfplotsset{compat=1.18}
-\widowpenalty=10000
-\clubpenalty=10000
 \displaywidowpenalty=10000
 \newcommand{\EE}{\mathbb E}
 \newcommand{\VV}{\operatorname{Var}}
@@ -28,11 +22,18 @@
 \input{tables.tex}
 \input{profiles.tex}
 \hypersetup{pdftitle={Treasury Auction Depth from Proration and Award Rounding},pdfauthor={Zirun Nie}}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\raggedbottom
+\widowpenalty=6500
+\clubpenalty=6500
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
 \begin{document}
 \begin{center}
-{\fontsize{19bp}{23bp}\selectfont\bfseries Treasury Auction Depth from\\Proration and Award Rounding\par}
-\vspace{5pt}{\large Zirun Nie\par}Qiuzhen College, Tsinghua University\par
-13 December 2026 \quad Version 2.0
+{\fontsize{19bp}{23bp}\selectfont\bfseries Treasury Auction Depth\\ from Proration and Award Rounding\par}
+\vspace{6pt}{\large Zirun Nie\par}
+{\small Qiuzhen College, Tsinghua University\par}
+\vspace{3pt}Version 2.0, 13 December 2026
 \end{center}
 \noindent\textbf{Abstract.}
 Can the same order book absorb the loss of any one investor class at the original auction yield? Public results report awards by class but pool unsuccessful bids across yields. For 1,220 US Treasury auctions of nominal notes and bonds we identify the joint outcomes of three separate withdrawals over a range of caps on marginal bid counts. The calculation compares exact integer books with bounds on the amount of favorable rounding that replacement would require. Of 9,760 auction--outcome pairs, 3,358 can be realized with at most five marginal bids. The next requires 103,438 under ordinary rounding with ties allowed in either direction, or 28,641 if arbitrary downward adjustments are allowed after proration. With any cap from five through 28,640, 280 auctions must fall short under each withdrawal. Only 128 admit a single book that can cover all three withdrawals separately. These are quantity statements at fixed bids. We also study how the small excess of awards over supply measures unused demand under a model of rounding within the reported rate interval.
@@ -797,4 +798,3 @@ Harvard Business School Working Paper 26-033, version 2 December 2025, Section 3
 \href{https://www.treasurydirect.gov/instit/annceresult/press/preanre/2021/SPL_20211201_9.pdf}{Live small-value contingency auction operation, 912810TC2}. Announcement of 1 December 2021.
 \end{thebibliography}
 \end{document}
-

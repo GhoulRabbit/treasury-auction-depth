@@ -1,3 +1,9 @@
+Current typesetting, 29 pages
+paper.pdf SHA-256  5be5e845df58e206d9f79c83b7c915ced288f00aecee353e771d52c34a65820c
+paper.tex SHA-256  a8f5a64cc2f2b56bb3898476602f37394d82ce424fe5e4ae9b13f59421159f71
+
+Original replication record for commit 5d0904d2131a869089706760a835f11f140884c8
+
 Version 2.0. Clean offline reproduction
 UTC 2026-12-13T14:07:57.286966+00:00
 Python 3.12.14 standard library only. Disabled site loading and bytecode writes.

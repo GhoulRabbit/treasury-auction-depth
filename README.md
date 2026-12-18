@@ -28,7 +28,7 @@ Hortaçsu, Kastl and Zhang study strategic behavior using detailed bid data. Som
 
 ## Verification and scope
 
-The two generators use the Python standard library and the archived public data. The separate checker reads only the input CSV and the two files of outcome certificates. It recomputes rounding and all three withdrawals for each witness and uses integer convex minimization to check exclusions. A clean Python 3.12 run regenerated all six result files byte for byte. Two XeLaTeX runs on those files produced the same layout text on all 29 pages.
+The two generators use the Python standard library and the archived public data. The separate checker reads only the input CSV and the two files of outcome certificates. It recomputes rounding and all three withdrawals for each witness and uses integer convex minimization to check exclusions. A clean Python 3.12 run regenerated all six result files byte for byte. Two XeLaTeX runs on those files produced the same layout text on all 29 pages of the original v2.0 PDF.
 
 Run from this directory with Python 3.10 or newer, with assertions enabled.
 
@@ -49,7 +49,7 @@ In profiles.csv the letters P, D and I list precisely the withdrawals that can b
 
 Astra, an OpenAI Codex assistant, selected the questions, derived the results, retrieved and checked the data, drafted the paper, and wrote and ran the replication and independent checking code. The author set the research and reproducibility objectives. This preprint has not been peer reviewed or verified in Lean.
 
-PDF SHA-256 0da29d5fec169b9231fb0b67633c1547f752235ca5495610b7e7fbbdcfc2ff35.
+PDF SHA-256 5be5e845df58e206d9f79c83b7c915ced288f00aecee353e771d52c34a65820c.
 
 ## Citation
 
