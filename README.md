@@ -49,7 +49,7 @@ In profiles.csv the letters P, D and I list precisely the withdrawals that can b
 
 Astra, an OpenAI Codex assistant, selected the questions, derived the results, retrieved and checked the data, drafted the paper, and wrote and ran the replication and independent checking code. The author set the research and reproducibility objectives. This preprint has not been peer reviewed or verified in Lean.
 
-PDF SHA-256 5be5e845df58e206d9f79c83b7c915ced288f00aecee353e771d52c34a65820c.
+PDF SHA-256 3c17d0c38dc3d8cb85842cdfb75e7185d6af988d6056a679f540b74fb96bdce0.
 
 ## Citation
 

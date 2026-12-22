@@ -1,4 +1,10 @@
 Current typesetting, 29 pages
+paper.pdf SHA-256  3c17d0c38dc3d8cb85842cdfb75e7185d6af988d6056a679f540b74fb96bdce0
+paper.tex SHA-256  5cdb82e53c8e7229e3a05ea9e540bf134c40cf4917f05e9c0b480b491b78c074
+
+Original verification record, commit f84ccca95809431f2964fef80e59f1098e6f81d0
+
+Current typesetting, 29 pages
 paper.pdf SHA-256  5be5e845df58e206d9f79c83b7c915ced288f00aecee353e771d52c34a65820c
 paper.tex SHA-256  a8f5a64cc2f2b56bb3898476602f37394d82ce424fe5e4ae9b13f59421159f71
 
