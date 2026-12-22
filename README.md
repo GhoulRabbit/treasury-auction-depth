@@ -6,7 +6,9 @@ Zirun Nie · Qiuzhen College, Tsinghua University · 13 December 2026 · Version
 
 [First version](https://github.com/GhoulRabbit/treasury-auction-depth/blob/f200008d283a752146fff3a5bc36a9d681759605/paper.pdf) · [Original code and date](https://github.com/GhoulRabbit/treasury-auction-depth/tree/f200008d283a752146fff3a5bc36a9d681759605)
 
-## Can the same US Treasury auction book replace any one of three investor classes?
+## Replacement of an investor class in Treasury auctions
+
+Can the same US Treasury auction book replace any one of three investor classes?
 
 The Treasury publishes tender and award totals by class. It does not publish the remaining orders by class at the last accepted yield. We recover the joint outcomes of removing primary dealer, direct and indirect bids, one class at a time, restoring the book between tests.
 
@@ -16,7 +18,9 @@ On 10 August 2011, any two withdrawal tests could succeed on the same book. All 
 
 A second result uses the difference between awards and supply to study the fraction of a larger issue that could clear without repricing. The score identity uses an explicit conditional model for rate rounding. The withdrawal results do not use that model.
 
-## 美国国债拍卖中，原收益率下的剩余需求能否接下任何一类投标人的份额？
+## 美国国债拍卖中单类投标人份额的替代
+
+美国国债拍卖中，原收益率下的剩余需求能否接下任何一类投标人的份额？
 
 把同一份订单恢复原状后，分别撤去一级交易商自营投标、直接投标和间接投标。2010 至 2025 年的 1,220 场拍卖中，有 132 场分别看三种退出都可能补齐。要求三次测试共用一份原始订单时，只有 128 场容许三次都补齐。另有 280 场无论撤掉哪一类都必然短缺。这组结论适用于边际配售笔数上限介于 5 与 28,640 之间的文中模型，逐笔向下调减也容许。公开结果未披露实际笔数。
 
@@ -47,7 +51,7 @@ To regenerate the files, run both generators with **--export rebuilt**. To rebui
 
 In profiles.csv the letters P, D and I list precisely the withdrawals that can be covered. A dash means none. **small** gives the exact minimum marginal ticket count. **boundary** denotes the one additional configuration in Section 7. **excluded** means that the configuration is ruled out up through 28,640 with cuts and 103,574 under ordinary rounding. The two pairs of integer endpoints are computed outer tests at these caps. A reversed interval certifies exclusion. In witnesses.csv each record is a ticket type and multiplicity. Award and unfilled amounts are in $100 lots. The rule field distinguishes exact prorations from the three boundary constructions.
 
-Astra, an OpenAI Codex assistant, selected the questions, derived the results, retrieved and checked the data, drafted the paper, and wrote and ran the replication and independent checking code. The author set the research and reproducibility objectives. This preprint has not been peer reviewed or verified in Lean.
+Astra, an AI assistant from OpenAI, selected the questions, derived the results, retrieved and checked the data, drafted the paper, and wrote and ran the replication and independent checking code. I set the research and reproducibility objectives. This preprint has not been peer reviewed or verified in Lean.
 
 PDF SHA-256 3c17d0c38dc3d8cb85842cdfb75e7185d6af988d6056a679f540b74fb96bdce0.
 
